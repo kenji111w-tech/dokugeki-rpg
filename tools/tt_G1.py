@@ -96,7 +96,7 @@ ENEMY('kourin', 'ロウボウ', '黄燐', '水から出るとくすぶりはじ�
       art=dict(b='blob', c='#f0e8a0', m='smug', p=['sweat']))
 ENEMY('enso', 'キミドリム', '塩素と弗化水素酸', '黄緑色の霧となって、低い所にたまる魔物', tags=['塩素', '弗化水素酸'],
       art=dict(b='ghost', c='#b8d86a', m='smug', p=['x']))
-ENEMY('dokurohakase', 'ドクロ博士', '一般の物質', 'ドクロ化成の研究責任者。白衣にどくろのバッジ', boss=True, tags=['毒物', '研究所'],
+ENEMY('dokurohakase', 'ドクロ博士', '一般の物質①', 'ドクロ化成の研究責任者。白衣にどくろのバッジ', boss=True, tags=['毒物', '研究所'],
       art=dict(b='ghost', c='#3a2c3c', m='smug', p=['horn']))
 
 # ===== ステージ1：シアン化カリウム =====

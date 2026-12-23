@@ -106,7 +106,7 @@ ENEMY('tokutei', 'イロドクボトル', '特定毒物の用途と着色', '深
       art=dict(b='bottle', c='#c83a4a', m='smug', p=['x']))
 ENEMY('kunjozai', 'クンジョウ', '燐化アルミニウム製剤', 'しめった倉庫でガスをふく、錠剤の魔物', tags=['くん蒸', 'ホスフィン'],
       art=dict(b='ghost', c='#c8b88a', m='o', p=['sweat']))
-ENEMY('dokurosousui', 'ドクロ総帥', 'ドクロ化成の総帥', 'ドクロ化成の総帥。黒いマントの下に、ラベルのない容器を山ほど隠している', boss=True, tags=['総まとめ'],
+ENEMY('dokurosousui', 'ドクロ総帥', '一般の物質②', 'ドクロ化成の総帥。黒いマントの下に、ラベルのない容器を山ほど隠している', boss=True, tags=['総まとめ'],
       art=dict(b='ghost', c='#1a1020', m='smug', p=['horn']))
 
 # ===== ステージ1：ナトリウムとピクリン酸 =====
