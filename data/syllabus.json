@@ -216,6 +216,60 @@
     "L4-TOKUTEI-50",
     "L4-TONAN-TODOKE"
    ]
+  },
+  {
+   "id": "L-17",
+   "subject": "法規",
+   "area": "港の道路",
+   "item": "廃棄の方法",
+   "kid_prefixes": [
+    "L5-1M",
+    "L5-CHUWA",
+    "L5-GAS",
+    "L5-HAIKI-KIJUN",
+    "L5-NENSHO"
+   ]
+  },
+  {
+   "id": "L-18",
+   "subject": "法規",
+   "area": "港の道路",
+   "item": "運搬の容器と積載",
+   "kid_prefixes": [
+    "L5-1000HYOJI",
+    "L5-4AL",
+    "L5-4AL-TSUMI",
+    "L5-MIPPEI",
+    "L5-SEKISAI"
+   ]
+  },
+  {
+   "id": "L-19",
+   "subject": "法規",
+   "area": "港の道路",
+   "item": "1回5,000kg以上の運搬",
+   "kid_prefixes": [
+    "L5-9JIKAN",
+    "L5-CHUWA",
+    "L5-HOGOGU",
+    "L5-HYOSHIKI",
+    "L5-KOTAI",
+    "L5-MIPPEI",
+    "L5-SHOMEN"
+   ]
+  },
+  {
+   "id": "L-20",
+   "subject": "法規",
+   "area": "港の道路",
+   "item": "荷送人の通知と業務上取扱者",
+   "kid_prefixes": [
+    "L5-1000IKA",
+    "L5-GYOMU-30",
+    "L5-GYOMU-JIGYO",
+    "L5-NIOKURI",
+    "L5-SHIROARI"
+   ]
   }
  ]
 }
