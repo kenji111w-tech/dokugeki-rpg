@@ -33,9 +33,11 @@ JOIN_AGAIN = {
 }
 # 技：町ごとに主人公の技1つ＋仲間の技1つ（kids は SKIDS。技の名前どおりの知識）。町を作るときに足す
 SK = {
+    'L1': ('rupe', '見きわめのルーペ', 'identify', 'toroku', '登録の照会', 'hit'),
 }
 # 技と結びつく知識（技の名前どおりの中身。主人公の技はステージ1、仲間の技はステージ3までに習う知識）
 SKIDS = {
+    'rupe': ['L1-DOKU-TEIGI', 'L1-TOKUTEI-TEIGI'], 'toroku': ['L1-YUKO', 'L1-TOROKU-HANBAI'],
 }
 
 
