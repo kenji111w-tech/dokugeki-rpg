@@ -20,3 +20,4 @@
 ## 3. 今の状態
 - 2026-12-23 15:xx 開始：出典集め（docs/FACTS.md）。法・施行令・施行規則・改正・運搬の23品目・特定品目・農業用品目（確かめた分）・特定毒物・試験の形・性質と廃棄と応急措置の出典の当て先まで集めた。
 - 2026-12-23 16:3x 仕様書 docs/SPEC.md をユーザーが了承（第2部は全部の町を順に、模試で種類を選ぶ／みどり市・みどり薬品・ヤクモ・ミズキ・ケイ・ハタノ・ロク・ドクロ化成／模試4択50問2時間）。次は宅建RPGのエンジンをコピーして土台を作る（tools は tk_*.py を流用、町ファイルは tt_V0・L1〜L5・C1〜C2・T1〜T2・N1・G1〜G2）。
+- 2026-12-23 16:4x 宅建RPG（1.0.134）のエンジンを写した（index・js・css・sw・native・tools の tk_*.py など。町ファイル tt_*.py と docs は写していない）。名前・保存キー（dokugekirpg:）・キャッシュ名・バックアップ名・アプリID（jp.dokugekirpg.app、仮）・タイトル画面・模試の形（data/config/exam.json：一般・農業用品目・特定品目、法規20・基礎化学15・性質・貯蔵10・識別5、各科目4割・全体6割）を毒物劇物用にした。まとめ表 js/oboe.js とあそびば js/minidata.js は空にした（町を作るときに足す）。仲間の見た目 mizuki・kei・hatano・roku・yakumo を js/sprites.js に足した。data/*.json はまだ宅建のまま（tools で作り直す）。アイコン（icons/）とキャラ画像（assets/chars/hero.png）も宅建のまま。次：tools の tk_story.py・tk_content.py・tk_world.py・tk_chars.py・tk_city.py を毒物劇物用に書きかえ、V0・L1 の町ファイルを作って world 生成・check_data・smoke を通す。
