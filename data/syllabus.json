@@ -437,6 +437,61 @@
     "T1-KASEN",
     "T1-KAZASHIMO"
    ]
+  },
+  {
+   "id": "T-05",
+   "subject": "性質・貯蔵",
+   "area": "塗装工場",
+   "item": "トルエンとキシレン",
+   "kid_prefixes": [
+    "T2-KAISHU",
+    "T2-KAKI",
+    "T2-MEOH-SHITSUMEI",
+    "T2-PHOSGENE",
+    "T2-SEIDENKI",
+    "T2-TOL-MASUI",
+    "T2-TOL-SEIJO",
+    "T2-XYL-PARA"
+   ]
+  },
+  {
+   "id": "T-06",
+   "subject": "性質・貯蔵",
+   "area": "塗装工場",
+   "item": "メタノール・酢酸エチル・メチルエチルケトン",
+   "kid_prefixes": [
+    "T2-MEK",
+    "T2-MEOH-MIZU",
+    "T2-MEOH-SHITSUMEI",
+    "T2-SAKUSAN",
+    "T2-SHOKA-ALC"
+   ]
+  },
+  {
+   "id": "T-07",
+   "subject": "性質・貯蔵",
+   "area": "塗装工場",
+   "item": "クロロホルム",
+   "kid_prefixes": [
+    "T2-BUNKAI",
+    "T2-BUNSANZAI",
+    "T2-CHCL3-SEIJO",
+    "T2-MASUI",
+    "T2-PHOSGENE"
+   ]
+  },
+  {
+   "id": "T-08",
+   "subject": "性質・貯蔵",
+   "area": "塗装工場",
+   "item": "重クロム酸塩類",
+   "kid_prefixes": [
+    "T2-JUKURO-IRO",
+    "T2-JUKURO-KANEN",
+    "T2-KAKI",
+    "T2-KANGENZAI",
+    "T2-YUKIGAS"
+   ]
   }
  ]
 }
