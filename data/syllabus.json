@@ -162,6 +162,60 @@
     "L3-KURO",
     "L3-SENJOZAI"
    ]
+  },
+  {
+   "id": "L-13",
+   "subject": "法規",
+   "area": "倉庫街",
+   "item": "譲渡の手続",
+   "kid_prefixes": [
+    "L4-5NEN",
+    "L4-JOJUSHO",
+    "L4-KAKUNIN",
+    "L4-KOFU-18",
+    "L4-ONIN",
+    "L4-SHOMEN-JIKO",
+    "L4-TONAN-TODOKE"
+   ]
+  },
+  {
+   "id": "L-14",
+   "subject": "法規",
+   "area": "倉庫街",
+   "item": "交付の制限",
+   "kid_prefixes": [
+    "L4-CHOBO",
+    "L4-KAKUNIN",
+    "L4-KAKUNIN-HOHO",
+    "L4-KOFU-18",
+    "L4-KOFU-CHUDOKU"
+   ]
+  },
+  {
+   "id": "L-15",
+   "subject": "法規",
+   "area": "倉庫街",
+   "item": "第3条の3と第3条の4",
+   "kid_prefixes": [
+    "L4-33",
+    "L4-34",
+    "L4-JOHO",
+    "L4-PIKURIN",
+    "L4-TOLUENE"
+   ]
+  },
+  {
+   "id": "L-16",
+   "subject": "法規",
+   "area": "倉庫街",
+   "item": "事故の際の措置",
+   "kid_prefixes": [
+    "L4-JIKO",
+    "L4-KANSHIIN",
+    "L4-TOKUTEI-15",
+    "L4-TOKUTEI-50",
+    "L4-TONAN-TODOKE"
+   ]
   }
  ]
 }
