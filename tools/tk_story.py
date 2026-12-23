@@ -40,6 +40,7 @@ SK = {
     'L5': ('chuwa', '中和の一滴', 'hit', 'dokuhyo', '「毒」の標識', 'guard'),
     'C1': ('bunri', '蒸留の炎', 'hit', 'jiyudenshi', '自由電子の盾', 'guard'),
     'C2': ('chuwa2', '中和滴定', 'hit', 'pvnrt', 'PV＝nRT の風', 'hit'),
+    'T1': ('shigeki', '刺激臭の見ぬき', 'identify', 'kishaku', '希釈の水', 'guard'),
 }
 # 技と結びつく知識（技の名前どおりの中身。主人公の技はステージ1、仲間の技はステージ3までに習う知識）
 SKIDS = {
@@ -50,6 +51,7 @@ SKIDS = {
     'chuwa': ['L5-CHUWA', 'L5-HAIKI-KIJUN'], 'dokuhyo': ['L5-HYOSHIKI', 'L5-HOGOGU'],
     'bunri': ['C1-BUNRI', 'C1-JUNBUSSHITSU'], 'jiyudenshi': ['C1-KINZOKU', 'C1-ION'],
     'chuwa2': ['C2-CHUWA', 'C2-SAN-TEIGI'], 'pvnrt': ['C2-JOTAI', 'C2-BOYLE'],
+    'shigeki': ['T1-NH3-SEIJO', 'T1-HCL-SEIJO'], 'kishaku': ['T1-H2SO4-HATSUNETSU', 'T1-NAOH-5'],
 }
 
 

@@ -381,6 +381,62 @@
     "C2-KETONE",
     "C2-OH"
    ]
+  },
+  {
+   "id": "T-01",
+   "subject": "性質・貯蔵",
+   "area": "工業団地",
+   "item": "アンモニア水と塩酸",
+   "kid_prefixes": [
+    "T1-HCL-SEIJO",
+    "T1-HCL-SUISO",
+    "T1-NH3-10",
+    "T1-NH3-GAS",
+    "T1-NH3-SEIJO"
+   ]
+  },
+  {
+   "id": "T-02",
+   "subject": "性質・貯蔵",
+   "area": "工業団地",
+   "item": "硫酸と硝酸",
+   "kid_prefixes": [
+    "T1-H2O2-SANSO",
+    "T1-H2SO4-HATSUNETSU",
+    "T1-H2SO4-KANEN",
+    "T1-H2SO4-SEIJO",
+    "T1-HCL-SEIJO",
+    "T1-HNO3-HAKKA",
+    "T1-HNO3-NOX",
+    "T1-KASEN",
+    "T1-NAOH-5"
+   ]
+  },
+  {
+   "id": "T-03",
+   "subject": "性質・貯蔵",
+   "area": "工業団地",
+   "item": "水酸化ナトリウムと過酸化水素",
+   "kid_prefixes": [
+    "T1-H2O2-6",
+    "T1-H2O2-SANSO",
+    "T1-NAOH-5",
+    "T1-NAOH-AL",
+    "T1-NAOH-SEIJO"
+   ]
+  },
+  {
+   "id": "T-04",
+   "subject": "性質・貯蔵",
+   "area": "工業団地",
+   "item": "もれたときの措置",
+   "kid_prefixes": [
+    "T1-CHUWA",
+    "T1-CHUWAZAI",
+    "T1-HOGOGU-HCL",
+    "T1-KASEN",
+    "T1-KAZASHIMO"
+   ]
   }
  ]
 }

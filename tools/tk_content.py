@@ -24,6 +24,7 @@ SRC = {  # docs/FACTS.md の出典だけ
     'SHIKEN2': ('毒物劇物取扱者試験の結果（福島県）', 'https://www.pref.fukushima.lg.jp/sec/21045f/r7dokugekikekka.html'),
     'MEXT': ('高等学校学習指導要領（平成30年告示）解説 理科編 理数編（文部科学省）', 'https://www.mext.go.jp/kaigisiryo/content/000235672.pdf'),
     'SI': ('SI モル（産業技術総合研究所 計量標準総合センター）', 'https://unit.aist.go.jp/nmij/public/report/si-brochure/pdf/6_SI_モル.pdf'),
+    'NARA': ('毒物又は劇物についての事故時の応急措置等（奈良県。厚生労働省の運搬事故時の応急措置基準による）', 'https://www.pref.nara.jp/secure/54831/kennnai.pdf'),
     'HANBAI': ('毒物劇物を販売される方へ（名古屋市）', 'https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/026/825/hannbaigyousya.pdf'),
 }
 _cur = {'town': None}
