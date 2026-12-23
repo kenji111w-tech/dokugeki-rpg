@@ -1,4 +1,4 @@
-# 宅建RPG の世界データ（data/world.json）を作る。
+# 毒物劇物RPG の世界データ（data/world.json）を作る。
 # 中身（町・ステージ・魔物）は tt_*.py（tk_content.py で集める）、物語の骨組みは tk_story.py、町の地図は tk_city.py
 import json, os
 from collections import deque
@@ -6,10 +6,10 @@ import tk_content as C, tk_city as JP, tk_story as ST, tk_art as UA
 H = os.path.dirname(os.path.abspath(__file__))
 TOWNS, STAGES, ENEMIES, Q = C.load()
 ORDER = [t for t in C.ORDER if t in TOWNS]
-REVIEWED = {'V0', 'K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'H1', 'H2', 'H3', 'Z1', 'Z2'}
+REVIEWED = set()  # 町を docs/FACTS.md と照合し終えたら入れる
 
 # ---- 地区の地図（18×16）。# 壁 R 建物 T 植木 . 空き地（魔物が出る） = 通路
-# 1-4,B 現場  o 相談所（記録）  i 休憩所  h 売店  m ひだまり不動産（マモル）  a,b,c 人  x 出口
+# 1-4,B 現場  o 相談所（記録）  i 休憩所  h 売店  m みどり薬品（ヤクモ）  a,b,c 人  x 出口
 YARD = """
 ##################
 #RRRR..RRRRR..RRR#
@@ -65,7 +65,7 @@ def reach(mid, g, evs, start):
 
 def town_map(tid, tmpl, flip, wild):
     T = TOWNS[tid]; g = grid(tmpl, flip); evs = []; spots = {}
-    lab = dict(o=('office', '相談所'), i=('inn', '休憩所'), h=('shop', '売店'), m=('mentor', 'ひだまり不動産'))
+    lab = dict(o=('office', '相談所'), i=('inn', '休憩所'), h=('shop', '売店'), m=('mentor', 'みどり薬品'))
     for y, r in enumerate(g):
         for x, c in enumerate(r):
             if c in '1234B': g[y][x] = 'S'; evs.append(dict(x=x, y=y, type='stage', id=tid + '-' + ('boss' if c == 'B' else c)))
@@ -120,9 +120,9 @@ def build():
     for e in evs:
         if e['type'] == 'exit' and e['to'] in maps:
             back = next(x for x in maps[e['to']]['events'] if x['type'] == 'exit'); e['tx'], e['ty'] = back['x'], back['y'] - 1
-    maps['city'] = dict(name='ひだまり市', tiles=[''.join(r) for r in g], encounter=True, encTiles=['.'], modern=True, overworld=True,
+    maps['city'] = dict(name='みどり市', tiles=[''.join(r) for r in g], encounter=True, encTiles=['.'], modern=True, overworld=True,
                          bgm='field', wild=wild_all, wildPre=['nemuke'], events=evs, npcs=[],
-                         arrive=['ひだまり市の通りに出た。', '（地区の看板に入ると、その地区に着く。川の南へは橋をわたる）'])
+                         arrive=['みどり市の通りに出た。', '（地区の看板に入ると、その地区に着く。川の南へは橋をわたる）'])
     stages = {}
     for t in ORDER:
         for k in ['1', '2', '3', '4', 'boss']:
@@ -163,13 +163,13 @@ def build():
     nset = min(len(v) // parts[sj] for sj, v in by.items())
     for sj, v in by.items():
         for i, q in enumerate(v): q['mock_set'] = (i // parts[sj] + 1) if i // parts[sj] < nset else None
-    print('本番模試', nset, '回分')
+    print('本番模試', nset, '回分')  # TODO：農業用品目・特定品目の模試は、性質・識別の問題を種類ごとに回へ割りあてる（町を作るときに）
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))
     json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)
     # 町ごとに docs/FACTS.md（公式資料で確認した事実）と照合したら REVIEWED に入れる
     for q in Q:
-        if q['town'] in REVIEWED: q.update(review_status='verified', checked_by='Claude（docs/FACTS.md の公式資料と照合）', checked_date='2026-12-05')
+        if q['town'] in REVIEWED: q.update(review_status='verified', checked_by='Claude（docs/FACTS.md の公式資料と照合）', checked_date='2026-12-23')
     # 場面問題（3択）の選択肢の書き出し「その通り、」「そうだ、」「いや、」は答えの手がかりになるので取る
     import re as _re2
     for q in Q:
