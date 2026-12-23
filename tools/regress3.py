@@ -5,7 +5,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width':390,'height':844})
         await pg.add_init_script('window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 3), ...a))(window.setTimeout);')
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto('http://localhost:8769/index.html'); await pg.wait_for_timeout(800)
         await pg.evaluate("""(async()=>{ const g=window.__game; document.querySelectorAll('#ui > *').forEach(e=>e.remove()); g.state=g.newState('T'); g.state.party=Object.keys(g.state.members).slice(0,2); g.state.skills=['miyaburu']; g.enterWorld();
           for (const id of g.state.party) Object.assign(g.state.members[id],{lv:30,hp:999,mhp:999,atk:80,def:40});
           const {Battle}=await import('./js/battle.js'); window.__out={};
@@ -17,6 +17,6 @@ async def main():
         for i in range(120):
             await pg.wait_for_timeout(1000)
             if await pg.evaluate("!!window.__fin"): break
-        print(await pg.evaluate("JSON.stringify((()=>{const a=JSON.parse(localStorage.getItem('takkenrpg:learn')||'{\"answers\":[]}').answers;return [a.length,a.filter(x=>x.correct).length]})())"), await pg.evaluate("JSON.stringify(window.__out)"), await pg.evaluate("document.getElementById('ui').innerText.slice(0,100)"))
+        print(await pg.evaluate("JSON.stringify((()=>{const a=JSON.parse(localStorage.getItem('dokugekirpg:learn')||'{\"answers\":[]}').answers;return [a.length,a.filter(x=>x.correct).length]})())"), await pg.evaluate("JSON.stringify(window.__out)"), await pg.evaluate("document.getElementById('ui').innerText.slice(0,100)"))
         await b.close()
 asyncio.run(main())

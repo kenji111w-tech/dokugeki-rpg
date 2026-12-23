@@ -55,6 +55,60 @@
     "L1-SETSUBI-SAKU",
     "L1-SETSUBI-YOKI"
    ]
+  },
+  {
+   "id": "L-05",
+   "subject": "法規",
+   "area": "保健所通り",
+   "item": "取扱責任者の設置",
+   "kid_prefixes": [
+    "L2-JIZA",
+    "L2-KEKKAKU-18",
+    "L2-MOKUTEKI",
+    "L2-SENNIN",
+    "L2-SETCHI",
+    "L2-SHIKAKU",
+    "L2-TODOKE30",
+    "L2-TOKUTEI-SEIGEN"
+   ]
+  },
+  {
+   "id": "L-06",
+   "subject": "法規",
+   "area": "保健所通り",
+   "item": "責任者の届出",
+   "kid_prefixes": [
+    "L2-HAISHI",
+    "L2-HENKO",
+    "L2-HITORI",
+    "L2-RINSETSU",
+    "L2-TODOKE30"
+   ]
+  },
+  {
+   "id": "L-07",
+   "subject": "法規",
+   "area": "保健所通り",
+   "item": "取扱責任者の資格",
+   "kid_prefixes": [
+    "L2-GAKKO",
+    "L2-NOGYO-SEIGEN",
+    "L2-SHIKAKU",
+    "L2-SHIKEN3",
+    "L2-TOKUTEI-SEIGEN"
+   ]
+  },
+  {
+   "id": "L-08",
+   "subject": "法規",
+   "area": "保健所通り",
+   "item": "取扱責任者の欠格",
+   "kid_prefixes": [
+    "L2-KEKKAKU-18",
+    "L2-KEKKAKU-3NEN",
+    "L2-KEKKAKU-CHUDOKU",
+    "L2-KEKKAKU-SHINSHIN"
+   ]
   }
  ]
 }

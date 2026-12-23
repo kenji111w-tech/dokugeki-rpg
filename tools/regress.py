@@ -6,7 +6,7 @@ async def main():
         pg = await b.new_page(viewport={'width':390,'height':844})
         await pg.add_init_script('window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 3), ...a))(window.setTimeout);')
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto('http://localhost:8769/index.html'); await pg.wait_for_timeout(800)
         # (2) 同じ日に何度正解しても段階は進まない
         r = await pg.evaluate("""(async()=>{ const {Learn}=await import('./js/learn.js'); const {studyDay,addDays}=await import('./js/util.js');
           const t=studyDay(); delete Learn.d.review['X']; for(let i=0;i<7;i++) Learn.updateReview('X',{correct:true,unsure:false,hint:false},t);
@@ -25,7 +25,7 @@ async def main():
           return [p1.error||'ACCEPTED', p2.error ? p2.error : (g.validGame(p2.ok.game)?'ACCEPTED':'game rejected by validGame'), p3.error||'ACCEPTED']; })()""")
         print('import:', r)
         # 壊れた保存領域で起動しても止まらない
-        await pg.evaluate("localStorage.setItem('takkenrpg:learn', JSON.stringify({answers:'x'})); localStorage.setItem('takkenrpg:game', JSON.stringify({map:'nowhere'}))")
+        await pg.evaluate("localStorage.setItem('dokugekirpg:learn', JSON.stringify({answers:'x'})); localStorage.setItem('dokugekirpg:game', JSON.stringify({map:'nowhere'}))")
         await pg.reload(); await pg.wait_for_timeout(1000)
         print('broken boot ui:', (await pg.evaluate("document.getElementById('ui').innerText"))[:80].replace('\n',' / '), '| err:', await pg.evaluate("document.getElementById('err').className"))
         # (3) 高レベルでも知識なしでは強い敵・ボスに勝てない

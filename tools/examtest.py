@@ -8,10 +8,10 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = await ctx.new_page()
         print('start', flush=True); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-        await pg.goto('http://localhost:8768/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
+        await pg.goto('http://localhost:8769/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
         # 物語クリア済みの記録を置いてから開き直し、タイトルの「試験センター」から入る
-        await pg.evaluate("() => { const g = window.__game, s = g.newState('テスト'); s.flags.cleared = true; localStorage.setItem('takkenrpg:game', JSON.stringify(s)); }")
-        pg.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await pg.goto('http://localhost:8768/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
+        await pg.evaluate("() => { const g = window.__game, s = g.newState('テスト'); s.flags.cleared = true; localStorage.setItem('dokugekirpg:game', JSON.stringify(s)); }")
+        pg.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await pg.goto('http://localhost:8769/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
         await pg.evaluate("() => window.__ex = false")
         await pg.wait_for_selector('#ui .menu .item'); its = await pg.query_selector_all('#ui .menu .item')
         for it in its:
