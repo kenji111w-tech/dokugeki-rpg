@@ -43,6 +43,7 @@ SK = {
     'T1': ('shigeki', '刺激臭の見ぬき', 'identify', 'kishaku', '希釈の水', 'guard'),
     'T2': ('kaishu', '土砂の回収', 'hit', 'yukigas', '有機ガス用マスク', 'guard'),
     'N1': ('kunjo', 'くん蒸の見ぬき', 'identify', 'pam', 'PAM の製剤', 'heal'),
+    'G1': ('sanka', '酸化処理', 'hit', 'mizuire', '水を満たした容器', 'guard'),
 }
 # 技と結びつく知識（技の名前どおりの中身。主人公の技はステージ1、仲間の技はステージ3までに習う知識）
 SKIDS = {
@@ -56,6 +57,7 @@ SKIDS = {
     'shigeki': ['T1-NH3-SEIJO', 'T1-HCL-SEIJO'], 'kishaku': ['T1-H2SO4-HATSUNETSU', 'T1-NAOH-5'],
     'kaishu': ['T2-KAISHU', 'T2-TOL-SEIJO'], 'yukigas': ['T2-MEOH-MIZU', 'T2-PHOSGENE'],
     'kunjo': ['N1-CP-SEIJO', 'N1-CP-YOTO'], 'pam': ['N1-PAM', 'N1-PAM-KAERU'],
+    'sanka': ['G1-KCN-SHORI', 'G1-KCN-SAN'], 'mizuire': ['G1-P4-ROEI', 'G1-P4-HAKKA'],
 }
 
 

@@ -548,6 +548,61 @@
     "N1-MEBR-ROEI",
     "N1-MEBR-SEIJO"
    ]
+  },
+  {
+   "id": "G-01",
+   "subject": "性質・貯蔵",
+   "area": "みどり研究所",
+   "item": "シアン化カリウム",
+   "kid_prefixes": [
+    "G1-AS-SHORI",
+    "G1-CL2-SEIJO",
+    "G1-KCN-CO2",
+    "G1-KCN-GEDOKU",
+    "G1-KCN-SAN",
+    "G1-KCN-SEIJO",
+    "G1-KCN-SHORI",
+    "G1-P4-HAKKA"
+   ]
+  },
+  {
+   "id": "G-02",
+   "subject": "性質・貯蔵",
+   "area": "みどり研究所",
+   "item": "三酸化二砒素と塩化第二水銀",
+   "kid_prefixes": [
+    "G1-AS-KEMURI",
+    "G1-AS-SEIJO",
+    "G1-AS-SHORI",
+    "G1-HG-NETSU",
+    "G1-HG-SEIJO"
+   ]
+  },
+  {
+   "id": "G-03",
+   "subject": "性質・貯蔵",
+   "area": "みどり研究所",
+   "item": "黄燐",
+   "kid_prefixes": [
+    "G1-P4-HAKKA",
+    "G1-P4-MIZU",
+    "G1-P4-PH3",
+    "G1-P4-ROEI",
+    "G1-P4-SEIJO"
+   ]
+  },
+  {
+   "id": "G-04",
+   "subject": "性質・貯蔵",
+   "area": "みどり研究所",
+   "item": "塩素と弗化水素酸",
+   "kid_prefixes": [
+    "G1-CL2-GEKI",
+    "G1-CL2-SEIJO",
+    "G1-CL2-SHOSEKKAI",
+    "G1-HF-DOKU",
+    "G1-HF-SEIJO"
+   ]
   }
  ]
 }
