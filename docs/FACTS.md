@@ -64,3 +64,11 @@
 - 合格率の例（一般）：千葉57.1%・宮城43.7%・長野40.0%・沖縄32.4%・福島28.1%（各県のページ）。
 - 愛媛県は過去の試験問題を公開している（例 令和5年 https://www.pref.ehime.jp/uploaded/attachment/53742.pdf 、令和6年 特定品目 https://www.pref.ehime.jp/uploaded/attachment/130032.pdf ）。問題の形の参考にだけ使い、文は写さない。性状の文は、モデルSDS・県の資料で確かめてから使う。
 - 名古屋市「毒物劇物を販売される方へ」https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/026/825/hannbaigyousya.pdf ：毒物の例＝無機シアン化合物・砒素・アジ化ナトリウムなど、劇物の例＝塩酸・水酸化ナトリウム・トルエン・メタノールなど、特定毒物の例＝四アルキル鉛・モノフルオール酢酸など。販売業は6年ごとの更新。
+- 施行令別表第二の1〜23は名古屋市「毒物及び劇物取締法施行令別表第二」https://www.city.nagoya.jp/jigyou/eisei/1034658/1011624/1011626.html でも同じ（23品目）。
+- 業務上取扱者（運送）の届出（愛知県 https://www.pref.aichi.jp/uploaded/attachment/629661.pdf ）：令別表第二の23品目を、①最大積載量5,000kg以上の自動車・被けん引車に固定された容器（タンクローリー）で運ぶ事業、②内容量1,000L（四アルキル鉛を含有する製剤は200L）以上の容器を大型自動車に積んで運ぶ事業。取り扱うことになった日から30日以内に届出。取扱責任者の設置と届出も要る。
+
+## 性質・貯蔵・廃棄・応急措置の出典（品目ごと）
+- 厚生労働省「毒物及び劇物取締法の規制の概要」https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_00001.html ：廃棄は施行令第40条のほか、品目ごとに通知（「毒物及び劇物の廃棄の方法に関する基準」）。貯蔵のタンク基準、運搬の基準、運搬事故時の応急措置の基準も通知。
+- 廃棄の方法に関する基準：昭和50年11月26日薬発第1090号（その1）https://www.mhlw.go.jp/content/11120000/001567507.pdf 、（その2）昭和52年 https://www.mhlw.go.jp/content/11120000/001567548.pdf 、…（その8）平成6年 https://www.mhlw.go.jp/content/11120000/001567602.pdf 、（その9）平成7年 https://www.mhlw.go.jp/content/11120000/001567605.pdf 、（その10）平成8年 https://www.mhlw.go.jp/content/11120000/001567610.pdf 。記の2：廃棄は、あらかじめ作業計画と作業責任者を定め、作業責任者の監督のもとに行う。記の3：作業責任者は十分な化学的知識と技能を有する者。
+- 運搬事故時における応急措置に関する基準：その1＝昭和52年2月14日薬発第163号 〜 その9（厚労省 体系図 https://www.mhlw.go.jp/content/11120000/oukyuu.pdf ）。品目ごとの文は、滋賀県 https://www.pref.shiga.lg.jp/ippan/kenkouiryouhukushi/yakuzi/14890.html ・広島県 https://www.pref.hiroshima.lg.jp/site/dokugeki/dokugekiokyusochi.html に品目別の PDF。運搬事故だけでなく、飛散・流失・漏えいの事故にも使う。
+- 物質の性状・有害性：国立医薬品食品衛生研究所（広島県のページが案内）、職場のあんぜんサイトのモデルSDS。
