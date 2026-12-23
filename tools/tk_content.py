@@ -1,51 +1,40 @@
-# 宅建RPGの中身（町・ステージ・魔物・問題）を、町ごとのファイル tools/tt_*.py から集める。
+# 毒物劇物RPGの中身（町・ステージ・魔物・問題）を、町ファイル tools/tt_*.py から集める。
 # 町ファイルは下の関数（TOWN / STAGE / ENEMY / m5 / sit / ident / mock / AIKO）だけを呼ぶ。
 import os, glob, json
 H = os.path.dirname(os.path.abspath(__file__))
-DV = '2026.12.06'
+DV = '2026.12.23'
 TOWNS, STAGES, ENEMIES, Q, AIKO_L = {}, {}, {}, [], []
-ORDER = ['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'H1', 'H2', 'H3', 'Z1', 'Z2']
-SUBJ = dict(K='権利関係', G='宅建業法', H='法令上の制限', Z='税・その他', V='導入')
-EG = lambda lid: 'https://laws.e-gov.go.jp/law/' + lid
-SRC = {
-    'MINPO': ('民法（e-Gov法令検索）', EG('129AC0000000089')),
-    'SHAKUCHI': ('借地借家法（e-Gov法令検索）', EG('403AC0000000090')),
-    'KUBUN': ('建物の区分所有等に関する法律（e-Gov法令検索）', EG('337AC0000000069')),
-    'TOKI': ('不動産登記法（e-Gov法令検索）', EG('416AC0000000123')),
-    'GYOHO': ('宅地建物取引業法（e-Gov法令検索）', EG('327AC1000000176')),
-    'GYOREI': ('宅地建物取引業法施行令（e-Gov法令検索）', EG('339CO0000000383')),
-    'GYOKI': ('宅地建物取引業法施行規則（e-Gov法令検索）', EG('332M50004000012')),
-    'HOSHU': ('宅地建物取引業者が宅地又は建物の売買等に関して受けることができる報酬の額（国土交通省告示）', 'https://www.mlit.go.jp/totikensangyo/const/sosei_const_tk3_000080.html'),
-    'KAKUHO': ('特定住宅瑕疵担保責任の履行の確保等に関する法律（e-Gov法令検索）', EG('419AC0000000066')),
-    'TOSHI': ('都市計画法（e-Gov法令検索）', EG('343AC0000000100')),
-    'TOSHIREI': ('都市計画法施行令（e-Gov法令検索）', EG('344CO0000000158')),
-    'KENCHIKU': ('建築基準法（e-Gov法令検索）', EG('325AC0000000201')),
-    'KOKUDO': ('国土利用計画法（e-Gov法令検索）', EG('349AC1000000092')),
-    'NOCHI': ('農地法（e-Gov法令検索）', EG('327AC0000000229')),
-    'MORIDO': ('宅地造成及び特定盛土等規制法（e-Gov法令検索）', EG('336AC0000000191')),
-    'KUKAKU': ('土地区画整理法（e-Gov法令検索）', EG('329AC0000000119')),
-    'CHIHOZEI': ('地方税法（e-Gov法令検索）', EG('325AC0000000226')),
-    'TOROKUZEI': ('登録免許税法・租税特別措置法（e-Gov法令検索）', EG('342AC0000000035')),
-    'INSHI': ('印紙税法（e-Gov法令検索）', EG('342AC0000000023')),
-    'SOZEI': ('租税特別措置法（e-Gov法令検索）', EG('332AC0000000026')),
-    'KOJI': ('地価公示法（e-Gov法令検索）', EG('344AC0000000049')),
-    'KANTEI': ('不動産鑑定評価基準（国土交通省）', 'https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000215.html'),
-    'KIKO': ('独立行政法人住宅金融支援機構法（e-Gov法令検索）', EG('417AC0000000082')),
-    'KEIHYO': ('不当景品類及び不当表示防止法・不動産の表示に関する公正競争規約', EG('337AC0000000134')),
-    'TOCHI': ('宅建試験 出題分野：土地・建物（一般知識）', 'https://www.retio.or.jp/exam/'),
-    'EXAM': ('宅地建物取引士資格試験の案内（不動産適正取引推進機構）', 'https://www.retio.or.jp/exam/'),
+ORDER = ['L1', 'L2', 'L3', 'L4', 'L5', 'C1', 'C2', 'T1', 'T2', 'N1', 'G1', 'G2']
+# 町の頭文字→科目。T・N・G の町の「識別及び取扱方法」の問題は subject='識別' を付ける
+SUBJ = dict(L='法規', C='基礎化学', T='性質・貯蔵', N='性質・貯蔵', G='性質・貯蔵', V='導入')
+DB = lambda did: 'https://www.mhlw.go.jp/web/t_doc?dataId=' + did
+SRC = {  # docs/FACTS.md の出典だけ
+    'HO': ('毒物及び劇物取締法（厚生労働省 法令等データベース）', DB('81094000')),
+    'REI': ('毒物及び劇物取締法施行令（厚生労働省 法令等データベース）', DB('81095000')),
+    'KISOKU': ('毒物及び劇物取締法施行規則（厚生労働省 法令等データベース）', DB('81096000')),
+    'HYOJI': ('毒物及び劇物取締法 参照条文：容器・被包への表示（厚生労働省）', 'https://www.mhlw.go.jp/content/11120000/001600672.pdf'),
+    'KAISEI7': ('毒物及び劇物指定令等の一部改正について（令和7年10月29日 医薬発1029第1号）', 'https://www.pref.fukushima.lg.jp/uploaded/attachment/769583.pdf'),
+    'TEIGI': ('毒物劇物の定義、検索、有害性情報（厚生労働省）', 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_database_00001.html'),
+    'KISEI': ('毒物及び劇物取締法の規制の概要（厚生労働省）', 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_00001.html'),
+    'HAIKI1': ('毒物及び劇物の廃棄の方法に関する基準（昭和50年 薬発第1090号）', 'https://www.mhlw.go.jp/content/11120000/001567507.pdf'),
+    'OKYU': ('毒物及び劇物の事故時における応急措置に関する基準（広島県）', 'https://www.pref.hiroshima.lg.jp/site/dokugeki/dokugekiokyusochi.html'),
+    'BETTYO2': ('毒物及び劇物取締法施行令別表第二（名古屋市）', 'https://www.city.nagoya.jp/jigyou/eisei/1034658/1011624/1011626.html'),
+    'UNSO': ('毒物劇物の運送（業務上取扱者）について（愛知県）', 'https://www.pref.aichi.jp/uploaded/attachment/629661.pdf'),
+    'SHIKEN': ('毒物劇物取扱者試験の結果（宮城県）', 'https://www.pref.miyagi.jp/soshiki/yakumu/r7dokugekisikengoukakusya.html'),
+    'SHIKEN2': ('毒物劇物取扱者試験の結果（福島県）', 'https://www.pref.fukushima.lg.jp/sec/21045f/r7dokugekikekka.html'),
+    'HANBAI': ('毒物劇物を販売される方へ（名古屋市）', 'https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/026/825/hannbaigyousya.pdf'),
 }
 _cur = {'town': None}
 
 def TOWN(tid, name, city, region, arrive, npcs, speaker, boss_after, intro=None):
-    """tid: 'K1' など。name: 営業所の名前。city: 都市名。region: 地方名。arrive: 着いたときの文（リスト）。
+    """tid: 'L1' など。name: 営業所の名前。city: 都市名。region: 地方名。arrive: 着いたときの文（リスト）。
     npcs: [dict(look='villager'|'villager2'|'child', talk=[...])] を3人。speaker: その町で教える人の名前。
     boss_after: ボスを倒したあとの文（リスト。文字列か [話す人, せりふ]）。"""
     _cur['town'] = tid
     TOWNS[tid] = dict(id=tid, name=name, city=city, region=region, arrive=arrive, npcs=npcs, speaker=speaker, boss_after=boss_after, intro=intro or [])
 
 def STAGE(sid, name, enemy, lesson, core=None, clue=None, boss=False, skill=None):
-    """sid: 'K1-1'〜'K1-4'、ボスは 'K1-boss'。lesson: 教える文（[話す人, せりふ] のリスト。大事な数字・語は《》で囲む）。
+    """sid: 'L1-1'〜'L1-4'、ボスは 'L1-boss'。lesson: 教える文（[話す人, せりふ] のリスト。大事な数字・語は《》で囲む）。
     core: 2回目以降に読む短いまとめ。clue: (名前, 文) の手がかり。"""
     STAGES[sid] = dict(name=name, enemy=enemy, lesson=lesson, core=core or lesson[-3:], clue=dict(name=clue[0], text=clue[1]) if clue else None, boss=boss, skill=skill)
 
@@ -58,7 +47,7 @@ def ENEMY(eid, name, weak, look, boss=False, tags=None, art=None):
       表情 m：smile / smug（にやり）/ o（おどろき）。小物 p：crown（王冠・ボス）zzz（眠い）sweat（あせ）x（大きな×）smoke（けむり）horn（つの）"""
     ENEMIES[eid] = dict(name=name, weak=weak, look=look, boss=boss, tags=tags or [], area=_cur['town'], art=art or dict(b='blob'))
 
-def _q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint='', src='MINPO', ref='', enemy=None, pool='practice', town=None, subject=None):
+def _q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint='', src='HO', ref='', enemy=None, pool='practice', town=None, subject=None):
     town = town or _cur['town']
     assert 0 <= answer < len(choices) and len(cexp) == len(choices), id
     assert id not in {x['id'] for x in Q}, id
@@ -66,23 +55,23 @@ def _q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint=
     Q.append(dict(id=id, pool=pool, kind=kind, enemy=enemy, mock_set=None, subject=subject or SUBJ[town[0]], topic=topic,
         knowledge_id=kid, town=town, stage=stage, difficulty=1, question=question, choices=choices, answer=answer, shuffle='all',
         hint=hint, weakness_tag=None, explanation=expl, choice_explanations=cexp, source_title=t, source_url=u, legal_reference=ref or t,
-        checked_date='2026-12-05', effective_from=None, drafted_by='Claude', checked_by=None, approved_by=None, review_status='draft', data_version=DV))
+        checked_date='2026-12-23', effective_from=None, drafted_by='Claude', checked_by=None, approved_by=None, review_status='draft', data_version=DV))
 
-def m5(id, kid, topic, stage, question, choices, ans, expl, cexp, hint='', src='MINPO', ref=''):
-    """4択の本番形式の問題（choices は4つ）。stage: 1〜4（ボスで出す問題は 4 まででよい）。"""
-    _q(id, kid, topic, stage, 'mcq5', question, choices, ans, expl, cexp, hint, src, ref)
+def m5(id, kid, topic, stage, question, choices, ans, expl, cexp, hint='', src='HO', ref='', subject=None):
+    """4択の本番形式の問題（choices は4つ）。stage: 1〜4（ボスで出す問題は 4 まででよい）。識別の問題は subject='識別'。"""
+    _q(id, kid, topic, stage, 'mcq5', question, choices, ans, expl, cexp, hint, src, ref, subject=subject)
 
-def sit(id, kid, topic, stage, enemy, text, ch, ans, expl, ce, src='MINPO', ref=''):
+def sit(id, kid, topic, stage, enemy, text, ch, ans, expl, ce, src='HO', ref=''):
     """戦闘の場面問題（3択）。enemy はその場面の魔物のid。"""
     _q(id, kid, topic, stage, 'situation', text, ch, ans, expl, ce, '', src, ref, enemy=enemy)
 
-def ident(enemy, stage, kid, text, ch, ans, expl, ce, src='MINPO', ref=''):
+def ident(enemy, stage, kid, text, ch, ans, expl, ce, src='HO', ref=''):
     """魔物の正体を見抜く問題（3択）。"""
     _q('ID-' + enemy, kid, 'identify', stage, 'situation', text, ch, ans, expl, ce, '', src, ref, enemy=enemy)
 
-def mock(id, kid, question, choices, ans, expl, cexp, src='MINPO', ref='', town=None):
-    """模試専用の4択（冒険では出ない）。"""
-    _q(id, kid, 'mock', 0, 'mcq5', question, choices, ans, expl, cexp, '', src, ref, pool='mock', town=town)
+def mock(id, kid, question, choices, ans, expl, cexp, src='HO', ref='', town=None, subject=None):
+    """模試専用の4択（冒険では出ない）。識別の問題は subject='識別'。"""
+    _q(id, kid, 'mock', 0, 'mcq5', question, choices, ans, expl, cexp, '', src, ref, pool='mock', town=town, subject=subject)
 
 def AIKO(topic, word, ans):
     """合言葉（ひっかけの読み方）：topic はその町の問題の topic、word は問題に出る言葉、ans は見分け方（1〜2文）。町あたり4〜5個。"""
