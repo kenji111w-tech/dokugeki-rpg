@@ -492,6 +492,62 @@
     "T2-KANGENZAI",
     "T2-YUKIGAS"
    ]
+  },
+  {
+   "id": "N-01",
+   "subject": "性質・貯蔵",
+   "area": "畑の村",
+   "item": "クロルピクリン",
+   "kid_prefixes": [
+    "N1-CP-JINTAI",
+    "N1-CP-SEIJO",
+    "N1-CP-SHORYO",
+    "N1-CP-TARYO",
+    "N1-CP-YOTO"
+   ]
+  },
+  {
+   "id": "N-02",
+   "subject": "性質・貯蔵",
+   "area": "畑の村",
+   "item": "ダイアジノン（有機燐）",
+   "kid_prefixes": [
+    "N1-CP-SEIJO",
+    "N1-DZN-ROEI",
+    "N1-DZN-SEIJO",
+    "N1-DZN-SHOJO",
+    "N1-KURO-NOGYO",
+    "N1-MEBR-CHUDOKU",
+    "N1-PAM",
+    "N1-PAM-KAERU",
+    "N1-PQ-OKURE"
+   ]
+  },
+  {
+   "id": "N-03",
+   "subject": "性質・貯蔵",
+   "area": "畑の村",
+   "item": "パラコート",
+   "kid_prefixes": [
+    "N1-PQ-DOJO",
+    "N1-PQ-DOKU",
+    "N1-PQ-KOGYO",
+    "N1-PQ-OKURE",
+    "N1-PQ-SEIJO"
+   ]
+  },
+  {
+   "id": "N-04",
+   "subject": "性質・貯蔵",
+   "area": "畑の村",
+   "item": "ブロムメチルと着色",
+   "kid_prefixes": [
+    "N1-KURO-NOGYO",
+    "N1-MEBR-CHUDOKU",
+    "N1-MEBR-HOGO",
+    "N1-MEBR-ROEI",
+    "N1-MEBR-SEIJO"
+   ]
   }
  ]
 }
