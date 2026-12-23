@@ -22,6 +22,8 @@ SRC = {  # docs/FACTS.md の出典だけ
     'UNSO': ('毒物劇物の運送（業務上取扱者）について（愛知県）', 'https://www.pref.aichi.jp/uploaded/attachment/629661.pdf'),
     'SHIKEN': ('毒物劇物取扱者試験の結果（宮城県）', 'https://www.pref.miyagi.jp/soshiki/yakumu/r7dokugekisikengoukakusya.html'),
     'SHIKEN2': ('毒物劇物取扱者試験の結果（福島県）', 'https://www.pref.fukushima.lg.jp/sec/21045f/r7dokugekikekka.html'),
+    'MEXT': ('高等学校学習指導要領（平成30年告示）解説 理科編 理数編（文部科学省）', 'https://www.mext.go.jp/kaigisiryo/content/000235672.pdf'),
+    'SI': ('SI モル（産業技術総合研究所 計量標準総合センター）', 'https://unit.aist.go.jp/nmij/public/report/si-brochure/pdf/6_SI_モル.pdf'),
     'HANBAI': ('毒物劇物を販売される方へ（名古屋市）', 'https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/026/825/hannbaigyousya.pdf'),
 }
 _cur = {'town': None}

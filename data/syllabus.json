@@ -270,6 +270,61 @@
     "L5-NIOKURI",
     "L5-SHIROARI"
    ]
+  },
+  {
+   "id": "C-01",
+   "subject": "基礎化学",
+   "area": "高校の実験室",
+   "item": "物質の分類と分離",
+   "kid_prefixes": [
+    "C1-BUNRI",
+    "C1-DOSOTAI",
+    "C1-JUNBUSSHITSU",
+    "C1-KAGOBUTSU",
+    "C1-TANTAI"
+   ]
+  },
+  {
+   "id": "C-02",
+   "subject": "基礎化学",
+   "area": "高校の実験室",
+   "item": "原子の構造と周期表",
+   "kid_prefixes": [
+    "C1-ALKALI",
+    "C1-DOIITAI",
+    "C1-GENSHIBANGO",
+    "C1-HALOGEN",
+    "C1-JUNBUSSHITSU",
+    "C1-KINZOKU",
+    "C1-MOLNODO",
+    "C1-SHITSURYOSU"
+   ]
+  },
+  {
+   "id": "C-03",
+   "subject": "基礎化学",
+   "area": "高校の実験室",
+   "item": "化学結合",
+   "kid_prefixes": [
+    "C1-HAII",
+    "C1-ION",
+    "C1-KINZOKU",
+    "C1-KYOYU",
+    "C1-SOSEISHIKI"
+   ]
+  },
+  {
+   "id": "C-04",
+   "subject": "基礎化学",
+   "area": "高校の実験室",
+   "item": "物質量と濃度",
+   "kid_prefixes": [
+    "C1-AVOGADRO",
+    "C1-MOL",
+    "C1-MOLNODO",
+    "C1-MOLSHITSURYO",
+    "C1-PERCENT"
+   ]
   }
  ]
 }

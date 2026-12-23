@@ -38,6 +38,7 @@ SK = {
     'L3': ('kagi', '盗難よけの錠', 'guard', 'akaji', '赤地に白の札', 'hit'),
     'L4': ('jojusho', '譲受書', 'hit', 'shinnaa_ken', 'シンナーの見ぬき', 'identify'),
     'L5': ('chuwa', '中和の一滴', 'hit', 'dokuhyo', '「毒」の標識', 'guard'),
+    'C1': ('bunri', '蒸留の炎', 'hit', 'jiyudenshi', '自由電子の盾', 'guard'),
 }
 # 技と結びつく知識（技の名前どおりの中身。主人公の技はステージ1、仲間の技はステージ3までに習う知識）
 SKIDS = {
@@ -46,6 +47,7 @@ SKIDS = {
     'kagi': ['L3-TONAN', 'L3-INSHOKU'], 'akaji': ['L3-HYOJI-DOKU', 'L3-HYOJI-GEKI'],
     'jojusho': ['L4-JOJUSHO', 'L4-5NEN'], 'shinnaa_ken': ['L4-TOLUENE', 'L4-33'],
     'chuwa': ['L5-CHUWA', 'L5-HAIKI-KIJUN'], 'dokuhyo': ['L5-HYOSHIKI', 'L5-HOGOGU'],
+    'bunri': ['C1-BUNRI', 'C1-JUNBUSSHITSU'], 'jiyudenshi': ['C1-KINZOKU', 'C1-ION'],
 }
 
 
