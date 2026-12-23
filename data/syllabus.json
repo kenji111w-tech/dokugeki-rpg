@@ -325,6 +325,62 @@
     "C1-MOLSHITSURYO",
     "C1-PERCENT"
    ]
+  },
+  {
+   "id": "C-05",
+   "subject": "基礎化学",
+   "area": "高校の屋上",
+   "item": "酸と塩基・中和",
+   "kid_prefixes": [
+    "C2-CHUWA",
+    "C2-CHUWA-KEISAN",
+    "C2-KASU",
+    "C2-PH",
+    "C2-SAN-TEIGI"
+   ]
+  },
+  {
+   "id": "C-06",
+   "subject": "基礎化学",
+   "area": "高校の屋上",
+   "item": "酸化と還元",
+   "kid_prefixes": [
+    "C2-COOH",
+    "C2-DOJI",
+    "C2-JOTAI",
+    "C2-PH",
+    "C2-REI",
+    "C2-SAN-TEIGI",
+    "C2-SANKA",
+    "C2-SANKASU0",
+    "C2-SANKAZAI"
+   ]
+  },
+  {
+   "id": "C-07",
+   "subject": "基礎化学",
+   "area": "高校の屋上",
+   "item": "気体の法則",
+   "kid_prefixes": [
+    "C2-BOYLE",
+    "C2-BOYLE-KEISAN",
+    "C2-CHARLES",
+    "C2-JOTAI",
+    "C2-ZETTAI"
+   ]
+  },
+  {
+   "id": "C-08",
+   "subject": "基礎化学",
+   "area": "高校の屋上",
+   "item": "有機化合物の基本",
+   "kid_prefixes": [
+    "C2-CHO",
+    "C2-COOH",
+    "C2-KANNOKI",
+    "C2-KETONE",
+    "C2-OH"
+   ]
   }
  ]
 }
