@@ -1,0 +1,12 @@
+{
+  "appId": "jp.dokugekirpg.app",
+  "appName": "毒物劇物RPG",
+  "webDir": "www",
+  "backgroundColor": "#2a1f14",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#2a1f14" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#2a1f14", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#2a1f14", "overlaysWebView": false }
+  }
+}
