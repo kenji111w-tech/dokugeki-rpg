@@ -81,6 +81,7 @@ def tip_for(topic):
 NAV = [('index.html', '🏠 トップ'), ('chart.html', '🧭 攻略チャート'), ('world.html', '🗺 世界のマップ'), ('bosses.html', '👑 ボス攻略'),
        ('enemies.html', '👾 魔物図鑑'), ('skills.html', '✨ とくぎ'), ('items.html', '🧪 道具'), ('mysteries.html', '🔎 事件'), ('battle.html', '⚔ 戦いのしくみ'),
        ('study/index.html', '📚 勉強（表・要点・問題）')]
+if not W.get('mysteries'): NAV = [n for n in NAV if n[0] != 'mysteries.html']  # 事件のないゲームでは出さない
 
 def stackify(body):
     # スマホでは表を1行ずつカードにする：見出しの名前を各セルに data-l でつける
@@ -362,7 +363,7 @@ def build():
             if f != 'img': shutil.rmtree(os.path.join(G, f)) if os.path.isdir(os.path.join(G, f)) else os.remove(os.path.join(G, f))
     os.makedirs(G, exist_ok=True)
     open(os.path.join(G, 'guide.css'), 'w').write(CSS)
-    build_maps(); build_world(); build_chart(); build_enemies(); build_bosses(); build_skills(); build_items(); build_mysteries(); build_battle(); build_study(); build_index()
+    build_maps(); build_world(); build_chart(); build_enemies(); build_bosses(); build_skills(); build_items(); W.get('mysteries') and build_mysteries(); build_battle(); build_study(); build_index()
 
 def build_maps():
     for mid in ORDER:
@@ -647,7 +648,7 @@ def build_study():
     body = ('<p class="lead">ゲームをしなくても、ここだけで勉強できます。表 → 要点 → 問題 の順がおすすめです。</p>'
             + '<div class="cards"><a class="card" href="last.html" style="border:2px solid var(--brand)"><b>⏰ 試験直前：ここだけは覚える</b><small>分野ごとの「覚える」と「区別して覚える」</small></a>'
             + ''.join(f'<a class="card" href="points-{gi}.html"><b>📝 要点：{e(g)}</b><small>現場の「覚えること」を続けて読む</small></a>' for gi, (g, _) in enumerate(STUDY_GROUPS))
-            + '<a class="card" href="pics.html"><b>🖼 絵で覚える</b><small>建蔽率・容積率などを、絵と要点で</small></a>'
+            + '<a class="card" href="pics.html"><b>🖼 絵で覚える</b><small>' + PICS_NOTE + '、絵と要点で</small></a>'
             + '<a class="card" href="tables.html"><b>📊 まとめ表</b><small>大事な数字や組み合わせ ' + str(len(OB['tables'])) + ' 枚</small></a>'
             + '<a class="card" href="miss.html"><b>⚠️ 区別して覚える一覧</b><small>分野ごとの大事な1行</small></a>'
             + '<a class="card" href="range.html"><b>✅ 出題範囲</b><small>項目と、勉強できる所</small></a></div>'
@@ -658,7 +659,7 @@ def build_study():
 def build_index():
     n_q = sum(1 for q in Q if q['pool'] != 'mock')
     cards = ''.join(f'<a class="card" href="{h}"><b>{e(t)}</b></a>' for h, t in NAV[1:])
-    cards += '<a class="card" href="study/pics.html"><b>🖼 絵で覚える</b><small>建蔽率・容積率などを絵と要点で覚える</small></a>'
+    cards += '<a class="card" href="study/pics.html"><b>🖼 絵で覚える</b><small>' + PICS_NOTE + 'を絵と要点で覚える</small></a>'
     cards += '<a class="card" href="battle.html#view"><b>🎮 ゲーム画面の見方</b><small>戦いの画面の印の意味（再生中・予告中・くずれた など）</small></a>'
     body = (f'<p class="lead">{GAME}を、迷わずに最後まで進めるための攻略サイトです。地図・ボスの倒し方に加えて、表・要点・問題（{n_q}問）で、ここだけでも勉強できます。</p>'
             + box('memo', 'はじめての人へ', [GOAL, FLOW, '迷ったら「攻略チャート」の順に進む。'])
