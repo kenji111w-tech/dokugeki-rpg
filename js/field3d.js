@@ -56,6 +56,7 @@ function charTexture(look, dir, fr = 0) {
 }
 // 建物の名札：ぱっと見でわかるよう、短いキーワードだけを大きな文字で
 function shortLabel(t) {
+  { const f = String(t || '').replace(/[（(].*$/, ''); if (f && f.length <= 6) return f; }  // 6文字までは、そのまま全部（文字を小さくして収める）
   const M = [[/エレベーター/, 'EV'], [/医務室/, '医務室'], [/総務部工場窓口/, '総務'], [/総務/, '総務'], [/休憩|仮眠/, '休憩'], [/食堂/, '食堂'], [/売店/, '売店'], [/予防課|消防署/, '消防署'], [/宿屋|宿/, '宿屋'], [/道具/, '道具屋'], [/講習/, '講習所'], [/敷地/, '出口'], [/役場|役所/, '役場']];
   for (const [r, k] of M) if (r.test(t)) return k;
   return String(t || '').replace(/[（(].*$/, '').slice(0, 4);
@@ -176,7 +177,7 @@ export class Field3D {
         const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.2, .12), wood); post.position.y = .6; g.add(post);
         const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const c = cv.getContext('2d');
         c.fillStyle = '#e8c890'; c.fillRect(0, 0, 256, 128); c.strokeStyle = '#6a4020'; c.lineWidth = 10; c.strokeRect(5, 5, 246, 118);
-        { const t = String(e.label || '看板').replace(/[（(].*$/, '').slice(0, 5); let fs = 70; c.font = `900 ${fs}px sans-serif`; while (c.measureText(t).width > 230 && fs > 34) { fs -= 4; c.font = `900 ${fs}px sans-serif`; } c.fillStyle = '#3a2410'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 68); }
+        { const t = String(e.label || '看板').replace(/[（(].*$/, '').slice(0, 6); let fs = 70; c.font = `900 ${fs}px sans-serif`; while (c.measureText(t).width > 230 && fs > 34) { fs -= 4; c.font = `900 ${fs}px sans-serif`; } c.fillStyle = '#3a2410'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 68); }
         const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
         const board = new THREE.Mesh(new THREE.BoxGeometry(1.6, .8, .08), [wood, wood, wood, wood, new THREE.MeshLambertMaterial({ map: tex }), wood]); board.position.y = 1.3; board.rotation.x = -.35; g.add(board);
         g.position.set(e.x, 0, e.y + .3); scene.add(g);
