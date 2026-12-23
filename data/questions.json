@@ -3029,7 +3029,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "理想気体の状態方程式 PV＝nRT（ボイル・シャルルの法則から導かれる）。",
+   "explanation": "理想気体の状態方程式 PV＝nRT（ボイル・シャルルの法則から導かれる。学習指導要領解説）。",
    "choice_explanations": [
     "正しい。",
     "ちがう。",
@@ -3229,7 +3229,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "理想気体の状態方程式 PV＝nRT。",
+   "explanation": "理想気体の状態方程式 PV＝nRT（ボイル・シャルルの法則から導かれる。学習指導要領解説）。",
    "choice_explanations": [
     "正しい。",
     "ちがう。",
@@ -3824,7 +3824,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "理想気体の状態方程式 PV＝nRT。",
+   "explanation": "理想気体の状態方程式 PV＝nRT（ボイル・シャルルの法則から導かれる。学習指導要領解説）。",
    "choice_explanations": [
     "正しい。",
     "関係する。",
