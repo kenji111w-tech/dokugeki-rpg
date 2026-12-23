@@ -8,11 +8,13 @@ const FLAME = `<svg viewBox="0 0 120 150" class="emblem"><defs>
   <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#f2b444"/><stop offset="1" stop-color="#c47a1c"/></linearGradient>
   <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c49a"/></linearGradient></defs>
   <path d="M60 4 L112 26 L104 96 Q96 128 60 146 Q24 128 16 96 L8 26 Z" fill="#2a1f14" stroke="url(#sh)" stroke-width="5"/>
-  <g class="fl"><path d="M22 66 L60 34 L98 66 Z" fill="url(#gc)" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="30" y="64" width="60" height="38" fill="url(#gc)" stroke="#fff6e0" stroke-width="3"/>
-  <rect x="52" y="78" width="16" height="24" fill="#2a1f14"/><rect x="36" y="72" width="11" height="10" fill="#2a1f14"/><rect x="73" y="72" width="11" height="10" fill="#2a1f14"/>
-  <circle cx="60" cy="114" r="6" fill="none" stroke="#fff6e0" stroke-width="3"/><path d="M60 120 V130 M60 125 H65 M60 129 H64" stroke="#fff6e0" stroke-width="3"/></g>
-  <text x="60" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff6e0">毒 劇</text></svg>`;
+  <g class="fl"><path d="M50 26 H70 V56 L96 108 Q100 118 90 118 H30 Q20 118 24 108 L50 56 Z" fill="#e8eef8" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M37 84 H83 L96 108 Q100 118 90 118 H30 Q20 118 24 108 Z" fill="#7ad86a"/>
+  <rect x="46" y="22" width="28" height="7" rx="2" fill="#fff6e0"/>
+  <circle cx="52" cy="98" r="4" fill="#c8f5b8"/><circle cx="66" cy="106" r="3" fill="#c8f5b8"/><circle cx="74" cy="94" r="2.5" fill="#c8f5b8"/>
+  <rect x="34" y="62" width="25" height="18" rx="2" fill="#c8202a"/><text x="46.5" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">毒</text>
+  <rect x="61" y="62" width="25" height="18" rx="2" fill="#fff" stroke="#c8202a" stroke-width="1.5"/><text x="73.5" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#c8202a">劇</text></g>
+  <text x="60" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#fff6e0">みどり薬品</text></svg>`;
 
 const LAND = `<svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMax slice" class="land">
   <path d="M0 170 Q60 130 120 160 T250 150 T390 140 V260 H0 Z" fill="#3b2f5c"/>
