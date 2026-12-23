@@ -603,6 +603,62 @@
     "G1-HF-DOKU",
     "G1-HF-SEIJO"
    ]
+  },
+  {
+   "id": "G-05",
+   "subject": "性質・貯蔵",
+   "area": "ドクロ化成の工場",
+   "item": "ナトリウムとピクリン酸",
+   "kid_prefixes": [
+    "G2-ALP-SHIKKE",
+    "G2-MFA-SHINKOU",
+    "G2-NA-KAISHU",
+    "G2-NA-MIZU",
+    "G2-NA-SEIJO",
+    "G2-NACLO3-KANEN",
+    "G2-PIC-BAKUHATSU",
+    "G2-PIC-KANSO",
+    "G2-TOKUTEI-SEIZO"
+   ]
+  },
+  {
+   "id": "G-06",
+   "subject": "性質・貯蔵",
+   "area": "ドクロ化成の工場",
+   "item": "塩素酸ナトリウム",
+   "kid_prefixes": [
+    "G2-NACLO3-CLO2",
+    "G2-NACLO3-KAISHU",
+    "G2-NACLO3-KANEN",
+    "G2-NACLO3-O2",
+    "G2-NACLO3-SEIJO"
+   ]
+  },
+  {
+   "id": "G-07",
+   "subject": "性質・貯蔵",
+   "area": "ドクロ化成の工場",
+   "item": "特定毒物の用途と着色",
+   "kid_prefixes": [
+    "G2-4AL-SEKIYU",
+    "G2-AMIDE-AO",
+    "G2-MFA-NEZUMI",
+    "G2-MFA-SHINKOU",
+    "G2-TOKUTEI-SEIZO"
+   ]
+  },
+  {
+   "id": "G-08",
+   "subject": "性質・貯蔵",
+   "area": "ドクロ化成の工場",
+   "item": "燐化アルミニウム製剤",
+   "kid_prefixes": [
+    "G2-ALP-HOGO",
+    "G2-ALP-SAN",
+    "G2-ALP-SEIJO",
+    "G2-ALP-SHIKKE",
+    "G2-ALP-YOTO"
+   ]
   }
  ]
 }
