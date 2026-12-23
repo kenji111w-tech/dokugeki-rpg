@@ -159,11 +159,18 @@ def build():
     import json as _j
     parts = _j.load(open(os.path.join(H, '..', 'data', 'config', 'exam.json')))['forms']['honban']['parts']
     import re as _r
-    by = {sj: sorted([q for q in Q if q['pool'] == 'mock' and q['subject'] == sj], key=lambda q: (int(_r.findall(r'\d+$', q['id'])[0]), q['id'])) for sj in parts}
-    nset = min(len(v) // parts[sj] for sj, v in by.items())
-    for sj, v in by.items():
+    # 性質・貯蔵と識別は、種類（G＝一般・T＝特定品目・N＝農業用品目）ごとに回を数える（農業用・特定の模試は exclude で種類の問題だけになる）
+    TYPED = ('性質・貯蔵', '識別')
+    def grp(q, sj): return (sj, q['knowledge_id'][0]) if sj in TYPED else (sj, '')
+    by = {}
+    for q in Q:
+        if q['pool'] == 'mock' and q['subject'] in parts: by.setdefault(grp(q, q['subject']), []).append(q)
+    for k in by: by[k].sort(key=lambda q: (int(_r.findall(r'\d+$', q['id'])[0]), q['id']))
+    need = [(sj, g) for sj in parts for g in (('G', 'T', 'N') if sj in TYPED else ('',))]
+    nset = min(len(by.get(k, [])) // parts[k[0]] for k in need)
+    for (sj, g), v in by.items():
         for i, q in enumerate(v): q['mock_set'] = (i // parts[sj] + 1) if i // parts[sj] < nset else None
-    print('本番模試', nset, '回分')  # TODO：農業用品目・特定品目の模試は、性質・識別の問題を種類ごとに回へ割りあてる（町を作るときに）
+    print('本番模試', nset, '回分（一般・農業用品目・特定品目それぞれ）')
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))
     json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)

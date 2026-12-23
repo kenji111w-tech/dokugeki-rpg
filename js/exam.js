@@ -169,7 +169,7 @@ export function nextMockSet(questions, key = 'honban') {
 // 本番模試の問題：その回の模試専用問題から、形の科目ごとの問題数だけ（番号の若い順）
 export function mockQuestions(questions, form, set) {
   const out = [];
-  for (const [sj, n] of Object.entries(form.parts)) out.push(...questions.filter(q => q.pool === 'mock' && q.mock_set === set && q.subject === sj).sort((a, b) => a.id < b.id ? -1 : 1).slice(0, n));
+  for (const [sj, n] of Object.entries(form.parts)) out.push(...questions.filter(q => q.pool === 'mock' && q.mock_set === set && q.subject === sj && !(form.exclude && new RegExp(form.exclude).test(q.knowledge_id))).sort((a, b) => a.id < b.id ? -1 : 1).slice(0, n));
   return out;
 }
 
