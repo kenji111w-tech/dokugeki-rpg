@@ -109,6 +109,59 @@
     "L2-KEKKAKU-CHUDOKU",
     "L2-KEKKAKU-SHINSHIN"
    ]
+  },
+  {
+   "id": "L-09",
+   "subject": "法規",
+   "area": "みどり商店街",
+   "item": "取扱と容器",
+   "kid_prefixes": [
+    "L3-HISAN",
+    "L3-INSHOKU",
+    "L3-SUBETE",
+    "L3-TONAN"
+   ]
+  },
+  {
+   "id": "L-10",
+   "subject": "法規",
+   "area": "みどり商店街",
+   "item": "容器の表示",
+   "kid_prefixes": [
+    "L3-CHINRETSU-HYOJI",
+    "L3-GEDOKU",
+    "L3-HYOJI-DOKU",
+    "L3-HYOJI-GEKI",
+    "L3-INSHOKU",
+    "L3-IYAKUYOGAI",
+    "L3-KURO"
+   ]
+  },
+  {
+   "id": "L-11",
+   "subject": "法規",
+   "area": "みどり商店街",
+   "item": "販売のときの表示",
+   "kid_prefixes": [
+    "L3-GEDOKU",
+    "L3-HANBAI-HYOJI",
+    "L3-KAIFU",
+    "L3-PAM",
+    "L3-SEIZO-HYOJI"
+   ]
+  },
+  {
+   "id": "L-12",
+   "subject": "法規",
+   "area": "みどり商店街",
+   "item": "着色と家庭用品",
+   "kid_prefixes": [
+    "L3-CHAKUSHOKU",
+    "L3-DDVP",
+    "L3-KATEI",
+    "L3-KURO",
+    "L3-SENJOZAI"
+   ]
   }
  ]
 }

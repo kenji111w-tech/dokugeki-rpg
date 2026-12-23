@@ -35,11 +35,13 @@ JOIN_AGAIN = {
 SK = {
     'L1': ('rupe', '見きわめのルーペ', 'identify', 'toroku', '登録の照会', 'hit'),
     'L2': ('senin', '専任の名札', 'hit', 'todoke', '30日の届出', 'guard'),
+    'L3': ('kagi', '盗難よけの錠', 'guard', 'akaji', '赤地に白の札', 'hit'),
 }
 # 技と結びつく知識（技の名前どおりの中身。主人公の技はステージ1、仲間の技はステージ3までに習う知識）
 SKIDS = {
     'rupe': ['L1-DOKU-TEIGI', 'L1-TOKUTEI-TEIGI'], 'toroku': ['L1-YUKO', 'L1-TOROKU-HANBAI'],
     'senin': ['L2-SETCHI', 'L2-SENNIN'], 'todoke': ['L2-TODOKE30', 'L2-HENKO'],
+    'kagi': ['L3-TONAN', 'L3-INSHOKU'], 'akaji': ['L3-HYOJI-DOKU', 'L3-HYOJI-GEKI'],
 }
 
 
