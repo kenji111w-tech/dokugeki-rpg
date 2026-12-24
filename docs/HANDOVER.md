@@ -18,6 +18,7 @@
 - エージェントは同時に1つまで。Fable は使わない（12-23 15:04 ユーザーの指示）。Opus だけで作る。
 
 ## 3. 今の状態
+- 12-24 13:51 問題の元と JSON のずれ：tk_world.py・tk_chars.py・pics.py
 - 12-24 13:29 0.1.27：「正解だけ長い」を G2 とその町の識別で直した（40問、tools/fix/choices_G2.json）。**check_town の「正解だけ長い」は0**（334問を直し終えた）。残る指摘は「mock が8問より少ない」8町だけ（毒劇の模試は種類ごとの本番模試に分けて組む作りで、町ごとに8問は要らないので、このまま）。check_data・check_taught・check_terms 0、examtest 一般・農業用品目・特定品目 各50／50、uslice L1〜G2 全12町ボスまで（問題切れなし）。
 - 12-24 13:18 0.1.26：「正解だけ長い」を G1 とその町の識別で直した（39問、tools/fix/choices_G1.json。正解・問題文は変えていない）。残り 40 問（G2）。check_data・check_taught 0、examtest 一般 50／50（uslice は G2 のあと全12町で流す）。
 - 12-24 13:11 0.1.25：「正解だけ長い」を N1 とその町の識別で直した（43問、tools/fix/choices_N.json。正解・問題文は変えていない。変わった問題IDが計画どおりであることを差分で確認）。残り 79 問（G1・G2）。check_data・check_taught 0、examtest 農業用品目 50／50、uslice L1〜N1 ボスまで。
