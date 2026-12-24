@@ -25,7 +25,7 @@ SRC = {  # docs/FACTS.md の出典だけ
     'MEXT': ('高等学校学習指導要領（平成30年告示）解説 理科編 理数編（文部科学省）', 'https://www.mext.go.jp/kaigisiryo/content/000235672.pdf'),
     'SI': ('SI モル（産業技術総合研究所 計量標準総合センター）', 'https://unit.aist.go.jp/nmij/public/report/si-brochure/pdf/6_SI_モル.pdf'),
     'NARA': ('毒物又は劇物についての事故時の応急措置等（奈良県。厚生労働省の運搬事故時の応急措置基準による）', 'https://www.pref.nara.jp/secure/54831/kennnai.pdf'),
-    'CPYOTO': ('農薬・動物用医薬品部会報告 クロルピクリン（厚生労働省）', 'https://www.mhlw.go.jp/content/11131500/000546897.pdf'),
+    'CPYOTO': ('PRTR ファクトシート クロルピクリン（環境省）', 'https://www.prtr.env.go.jp/factsheet/factsheet/data/fc00285.html'),
     'HANBAI': ('毒物劇物を販売される方へ（名古屋市）', 'https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/026/825/hannbaigyousya.pdf'),
 }
 _cur = {'town': None}
