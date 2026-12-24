@@ -6,7 +6,7 @@ import tk_content as C, tk_city as JP, tk_story as ST, tk_art as UA
 H = os.path.dirname(os.path.abspath(__file__))
 TOWNS, STAGES, ENEMIES, Q = C.load()
 ORDER = [t for t in C.ORDER if t in TOWNS]
-REVIEWED = set()  # 町を docs/FACTS.md と照合し終えたら入れる
+REVIEWED = {'V0', 'L1', 'L2', 'L3', 'L4', 'L5', 'C1', 'C2', 'T1', 'T2', 'N1', 'G1', 'G2'}  # 町を docs/FACTS.md と照合し終えたら入れる（12-24 全町：HANDOVER 0.1.11〜0.1.19・0.1.35）
 
 # ---- 地区の地図（18×16）。# 壁 R 建物 T 植木 . 空き地（魔物が出る） = 通路
 # 1-4,B 現場  o 相談所（記録）  i 休憩所  h 売店  m みどり薬品（ヤクモ）  a,b,c 人  x 出口
@@ -176,7 +176,7 @@ def build():
     json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)
     # 町ごとに docs/FACTS.md（公式資料で確認した事実）と照合したら REVIEWED に入れる
     for q in Q:
-        if q['town'] in REVIEWED: q.update(review_status='verified', checked_by='Claude（docs/FACTS.md の公式資料と照合）', checked_date='2026-12-23')
+        if q['town'] in REVIEWED: q.update(review_status='verified', checked_by='Claude（docs/FACTS.md の公式資料と照合）', checked_date='2026-12-24')
     # 場面問題（3択）の選択肢の書き出し「その通り、」「そうだ、」「いや、」は答えの手がかりになるので取る
     import re as _re2
     for q in Q:
