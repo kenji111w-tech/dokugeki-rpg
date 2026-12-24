@@ -1,20 +1,24 @@
-import json,sys,re,glob
-NEW=json.load(open(sys.argv[1]))
-Q={q['id']:q for q in json.load(open('data/questions.json'))['questions']}
-files={f:open(f).read() for f in glob.glob('tools/*.py')}
-for qid,newd in NEW.items():
-    q=Q[qid]; key=q['question'][:18]
-    hits=[(f,t.find(key)) for f,t in files.items() if key in t]
-    if len(hits)!=1 and not all(h[0]==hits[0][0] for h in hits): print('AMBIG',qid,[h[0] for h in hits]); continue
-    f,pos=hits[0]; t=files[f]
-    if t.count(key)>1: print('MULTI',qid,f,t.count(key))
-    olds=[c for i,c in enumerate(q['choices']) if i!=q['answer']]
-    assert len(olds)==len(newd),qid
-    end=pos+1500
-    seg=t[pos:end]
-    for o,n in zip(olds,newd):
-        for qt in ("'","\""):
-            if qt+o+qt in seg: seg=seg.replace(qt+o+qt,qt+n+qt,1); break
-        else: print('NOTFOUND',qid,o)
-    files[f]=t[:pos]+seg+t[end:]
-for f,t in files.items(): open(f,'w').write(t)
+# 「正解だけ長い」の直し：{問題ID: [不正解を元の順に]} の JSON を tools/*.py の問題の元に当てる。
+# 問題文の先頭18字が出てくる場所を順に見て、その後ろ1500字の中に元の不正解がすべてそろう場所だけを書きかえる。
+import json, sys, glob
+NEW = json.load(open(sys.argv[1]))
+Q = {q['id']: q for q in json.load(open('data/questions.json'))['questions']}
+files = {f: open(f).read() for f in glob.glob('tools/*.py')}
+for qid, newd in NEW.items():
+    q = Q[qid]; key = q['question'][:18]
+    olds = [c for i, c in enumerate(q['choices']) if i != q['answer']]
+    assert len(olds) == len(newd), qid
+    done = False
+    for f, t in files.items():
+        pos = t.find(key)
+        while pos >= 0 and not done:
+            seg = t[pos:pos + 1500]
+            if all(("'" + o + "'") in seg or ('"' + o + '"') in seg for o in olds):
+                for o, n in zip(olds, newd):
+                    qt = "'" if ("'" + o + "'") in seg else '"'
+                    seg = seg.replace(qt + o + qt, qt + n + qt, 1)
+                files[f] = t[:pos] + seg + t[pos + 1500:]; done = True
+            pos = t.find(key, pos + 1)
+        if done: break
+    if not done: print('NOTFOUND', qid)
+for f, t in files.items(): open(f, 'w').write(t)
