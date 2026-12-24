@@ -30,5 +30,5 @@ for t in towns:
         if q['kind'] == 'situation' and len(q['choices']) != 3: bad.append((q['id'], 'sit/ident は3択'))
     if len([a for a in C.AIKO_L if a['town'] == t]) < 3: bad.append((t, 'AIKO が3個より少ない'))
 print('問題', len([q for q in Q if q['town'] in towns]), '／指摘', len(bad))
-for b in bad[:60]: print(' ', b)
+for b in bad: print(' ', b)
 sys.exit(1 if bad else 0)
