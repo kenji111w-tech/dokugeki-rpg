@@ -1,5 +1,5 @@
 // 共通の小道具
-export const APP_VERSION = '0.1.48';
+export const APP_VERSION = '0.1.49';
 export const SCHEMA_VERSION = 1;
 export const KEY = 'dokugekirpg:'; // GitHub Pages では同じユーザーの全リポジトリが保存領域を共有するため必ず付ける
 
