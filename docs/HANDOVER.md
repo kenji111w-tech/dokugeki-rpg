@@ -40,6 +40,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-25 23:24 問題の強い言い方を見直した：正解・解説で強い語を含む文を FACTS と比べた。「すべての劇物」（施行規則第11条の4＝FACTS 45行）、「特定毒物研究者だけ」（第3条の2＝97行）、「農業用品目・特定品目の店舗などでだけ」（第8条第4項＝14行）、「火気を絶対に近づけない」「できるだけ回収」（応急措置基準＝124行ほか）、シャルルの法則は出典どおりで、直すものはなかった。版上げなし
 - 12-25 22:55 通しの確認（今日の直しのあと）：check_data・check_taught・check_terms・check_length が 0、check_town は rc=1（既知の「mock が8問より少ない」8件だけ）、guide の build→check が errs []、examtest errors []。直すものなし
 - 12-25 22:47 作り直しを写しで確かめた（tk_world.py・tk_chars.py）：data/*.json は変わらない。版上げなし
 - 12-25 22:24 今日直した言い方の取り残し（0.1.69）：G2 の要点（ケイ）の「ピクリン酸は乾燥させない」を、FACTS.md 144行（回収の際は乾燥しないよう）の場面に合わせて「ピクリン酸は回収のとき乾燥させない」に（tools/tt_G2.py と world.json、tk_world.py で作りなおしても同じ）。check_data・check_taught・check_terms・check_length 0000・guide errs []。
