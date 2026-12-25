@@ -1,6 +1,6 @@
 import asyncio, json
 from playwright.async_api import async_playwright
-import os as _os; _PORT = _os.environ.get('PORT', '8769')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8769）
+import os as _os; _PORT = _os.environ.get('PORT', '8770')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8770）
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
