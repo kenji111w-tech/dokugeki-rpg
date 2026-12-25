@@ -40,6 +40,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-25 22:47 作り直しを写しで確かめた（tk_world.py・tk_chars.py）：data/*.json は変わらない。版上げなし
 - 12-25 22:24 今日直した言い方の取り残し（0.1.69）：G2 の要点（ケイ）の「ピクリン酸は乾燥させない」を、FACTS.md 144行（回収の際は乾燥しないよう）の場面に合わせて「ピクリン酸は回収のとき乾燥させない」に（tools/tt_G2.py と world.json、tk_world.py で作りなおしても同じ）。check_data・check_taught・check_terms・check_length 0000・guide errs []。
 - 12-25 21:54 授業に絵をつないだ（0.1.68）：毒劇は授業（world.json の stages）に絵がひとつもつながっておらず、絵9枚はメニューの「絵で覚える」からだけ見られた。tools/tk_world.py に、FP と同じ「今の world.json の stages[*].pics を引きつぐ」処理がなく、作りなおすと消える形だったので足した。絵の文字・point と授業の文を読んで、中身が合う授業につないだ：L1-3 営業の登録（toroku）、L2-3 取扱責任者（sekinin）、L3-2 表示の色（hyoji）、L5-3 運搬（unpan・hyoji）、T1-1 劇物になる濃度（nodo）、T2-2 においで見分ける（nioi）、L3-3・N1-2 解毒（gedoku）、G2-1 もれたときの処理（shori）、G2-3 特定毒物（tokutei）。tk_world.py で作りなおしても pics が残ることを確かめた（world.json の差は pics と、その前の行の , だけ）。test_pics_stage（PORT=8770）で L1-3 の授業のあとに「絵で見る」が出て svg 1・errors none。check_data・check_taught・check_terms 0（check_town は前からの「mock が8問より少ない」8件）・guide errs []。
 - 12-25 21:47 tools/test_pics_stage.py を直した（tools だけ、ゲームの変更なし）：ステージに入る前に、乙4の flags.hoan だけでなく、その本の仲間が加わった印（story.joins の join_〇〇）もそろえるようにした（game.js の stage() は flags.hoan と、その町で加わる仲間に会ったかで止める）。授業に絵がない本では、メニューの「絵で覚える」で確かめる。この本は授業に絵がつながっていない（pics を持つステージ 0／60。絵 9枚はメニューの「絵で覚える」から）ので、直す前は止まっていた。直したあとはメニューの「絵で覚える」で確かめる：PORT=8770 で svg 1、errors none。
