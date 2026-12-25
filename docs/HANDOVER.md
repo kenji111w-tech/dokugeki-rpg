@@ -46,6 +46,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 07:04 uslice.py を最初の町と最後の町で1つずつ走らせた（町の順は tools/tk_content.py の ORDER）：L1（77秒）・G2（100秒）。どちらも rc=0、最後の行は noq []（問題の出ない所なし）、PAGEERR・Traceback は0。前の「全部の町で300秒打ち切り」は、町の名前を取り出すところ（/tmp/rt3.sh）のまちがいで、uslice.py のせいではなかった
 - 12-26 06:48 直したが走らせていなかったテスト道具を走らせた：monkey.py 1 40 rc=0。uslice.py は全部の町を走らせて300秒で打ち切り（それまでエラーなし）。playthrough.py はこの本にない
 - 12-26 06:12 すぐ上の行の補足：直した道具のうち、monkey.py・playthrough.py・slice.py・uslice.py・store_shots_raw.py など /tmp/runtools.sh に入っていないものは、直したあと走らせていない（構文は確かめた）
 - 12-26 06:11 ほかのテスト道具の待ち方もそろえた：tools/*.py のうち、ページを開いた直後（goto のあと）に決まった時間だけ待っていた所に、window.__game と問題の用意を待つ一行を足した（6本で68か所、この本は 7 files）。待ちの秒数はそのまま残した。リロードのあとの待ち（壊れた記録を読ませる場面など）は、わざとの場面があるので変えていない。/tmp/runtools.sh（smoke・regress・regress3・test_controls・test_pics_stage・examtest など）を走らせ、前と同じ結果（エラーは外のサイトへの接続だけ、regress は errors none）。ゲームは変わらないので版上げなし
