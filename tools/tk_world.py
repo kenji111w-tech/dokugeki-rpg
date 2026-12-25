@@ -173,6 +173,12 @@ def build():
     print('本番模試', nset, '回分（一般・農業用品目・特定品目それぞれ）')
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))
+    # 現場の「絵で見る」（stages[*].pics）は、今の world.json に付けてあるものを引きつぐ（ここでは作らない。FP と同じ）
+    try:
+        old = json.load(open(os.path.join(H, '..', 'data', 'world.json')))['stages']
+        for sid, st in W['stages'].items():
+            if old.get(sid, {}).get('pics'): st['pics'] = old[sid]['pics']
+    except FileNotFoundError: pass
     json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)
     # 町ごとに docs/FACTS.md（公式資料で確認した事実）と照合したら REVIEWED に入れる
     for q in Q:
