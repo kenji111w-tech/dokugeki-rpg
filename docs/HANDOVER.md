@@ -46,6 +46,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 03:23 ほかの本の言葉の取り残しを探した（/tmp/foreign.py：guide の html・js（コメントを除く）・index.html・data/*.json から、ほかの5本の固有の言葉を探す）。画面や攻略サイトに出るものはなかった：(1) js/game.js の乙4の物語（ショウボウ老師・危険物取扱者など）は world.json に story がないときの予備で、この本の story には opening・mentor・joins など9つの項目がそろっているので出ない。(2) js/game.js・meeting.js の衛生管理者の委員会・健診（ハタラク商事）は、メニューの値 mt・hc を出す本（衛生）だけで動く。(3) js/exam.js の「乙種の他の類…」は menjo の既定の文で、data/config/exam.json で上書きされている。(4) js/field3d.js の「ツナグ運送」のトラックは、地図に vehicle・trucks がある本（運管）だけ。(5) js/art.js の「量÷指定数量」「第4類」は乙4の魔物の絵。data にあるほかの本の言葉は、出典の名前（毒劇物応急措置基準など）や法令の言葉（危険物の漏えい・宅建業など）で、その本の文として正しい。直すものなし
 - 12-26 03:16 攻略サイトの build.py の tip_for に乙4の予備のこつ（酸化性・液体だけの類）が残っていた。この本は js/oboe.js の __OTHER が空（0分野）で、その文は攻略サイトに出ていなかった。build.py は tools/guide/game.py の OTHER_TIP を読むようにし、この本の OTHER_TIP は None にした。build→check errs []、guide/ の html は変わらない（git status で差分0）
 - 12-26 03:00 照合道具をもう一度走らせた（0.1.70）：/tmp/aikochk・charchk・worldchk・picchk・guidechk を今の data と、今夜の直しの前（12-25 13:30 UTC の commit）の data で走らせて出力を比べた → 今夜の直しで新しく出た指摘は0。/tmp/leftover.py で、L2-012 系の正解「毒物劇物に関する罪で罰金以上」が残っていた（合言葉と ID-kekkaku は 12-25 に直したが、問題の選択肢が取り残し）→「毒物劇物又は薬事に関する罪で罰金以上」（FACTS 15行、第8条第2項）。check 4つ 0・check_town は既知の mock 8件、guide errs []、examtest errors []
 - 12-26 02:46 訂正：すぐ上の合格率の行は、今回は試験団体の公式ページを開いて新しい公表がないかを確かめておらず、統計の区切り（年度ごと・第2回の時期）は記憶にもとづく書きぶり。新しい年度の公表があるかは、次の見回りで公式ページを開いて確かめること
