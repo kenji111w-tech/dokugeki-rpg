@@ -53,6 +53,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 17:57 README に「テスト（tools/）」の節を足した（この本にある道具だけ：test_asobiba.sh・smoke・regress・regress3・test_controls・test_pics・test_pics_stage・examtest・通し・monkey、ある本は test_sound、写しの playthrough.py の注意）。
 - 12-26 17:49 store_shots_raw.py は絵を撮るだけの道具なので、判定は足していない（この本には playthrough.py は無い）。
 - 12-26 17:36 test_pics.py に判定を足した（はみ出し・重なり、絵0枚で rc=1）。走らせて rc=0（絵 9 枚・問題0）。17:19 に判定を足した monkey.py 1 40 も rc=0、uslice L1 rc=0。
 - 12-26 17:20 すぐ上の行の補足：直したあと、この本の uslice.py と monkey.py はまだ走らせていない（takken の uslice K1 で rc=0 は確かめた）。
