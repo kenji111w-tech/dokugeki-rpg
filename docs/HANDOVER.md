@@ -46,6 +46,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 11:50 11:22 の直し（物語のボス後の miniNote）の後の見回り：monkey.py 1 40 rc=0、regress.py errors none（sec=181）、uslice.py L1（最初の町、ボスまで）rc=0・noq []・PAGEERR と Traceback 0（sec=85）。
 - 12-26 11:21 0.1.75：物語のボスを倒したあと、あそびばのミニゲームの知らせが一度も出ていなかった（stage() の物語のボスの所で、知らせの行より前に return していた。前からの不具合）。知らせを miniNote にまとめ、物語のボスのあとにも呼ぶようにした。tools/test_bossnote.py（新規。ボス戦は勝ったことにして stage(id) を呼び、出た文を集める）で、MINIS の unlock のボスを1つ倒し、新しい文（試作のあいだは「あそびばのミニゲーム「…」で、ここで学んだことを試せる。」）が出て、エラー0を確かめた。
 - 12-26 11:12 0.1.74：ボスを倒したときの「メニューの「あそびば」に、ミニゲーム「…」が増えた！」は、試作のあいだ（miniOpen の ALL = true）は最初から遊べて事実と合わないので、そのあいだだけ「メニューの「あそびば」のミニゲーム「…」で、ここで学んだことを試せる。」と出すようにした（ALL を false にすると元の文にもどる）。構文は node --check で確かめた。ボスを倒して実際にこの文が出るところは見ていない。
 - 12-26 11:08 今日の変更（あそびば・game.js）の後の見回り：check_data・check_taught・check_terms 0、guide の build.py rc=0・check.py errs []、examtest errors []。
