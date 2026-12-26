@@ -46,6 +46,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 11:08 今日の変更（あそびば・game.js）の後の見回り：check_data・check_taught・check_terms 0、guide の build.py rc=0・check.py errs []、examtest errors []。
 - 12-26 11:00 tools/test_minisize.py（新規）：あそびばの MINIS 4個を 320×568 と 844×390 で開き、横にはみ出す物・下の文（.mf）に隠れて押せない物がないかを見る（.mb を一番下までスクロールした状態）。全部 ok、ページのエラー0。撮った絵（/tmp/ms_*.png）のうち、乙4の5個と FP3 の3個の横向きを目で見た。横向きの倉庫番は、盤と矢印ボタンを同時に見るにはスクロールが要る（押せないわけではないので直していない）。CSS は変えていない。
 - 12-26 10:43 10:20 の変更（各回の開き方を miniOpen に）の後の見回り：monkey.py 1 40 rc=0、regress.py errors none（sec=174）。
 - 12-26 10:19 0.1.73：js/game.js の巡視・委員会・運行計画の各回の開き方を miniOpen に合わせた（この本のあそびばには出ていないが、eisei・unkan と同じ形の行なのでそろえた）。tools/test_playdeep.py（新規）で、あそびばの全部の遊びの中を60手ずつランダムに遊んでから帰るテストを走らせ、全部帰れて、ページのエラー0。
