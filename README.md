@@ -7,3 +7,11 @@
 - 問題はすべて自作。事実は docs/FACTS.md（毒物及び劇物取締法・施行令・施行規則、厚生労働省の通知、都道府県の資料、国のモデルSDS で確かめたもの）だけを使う。
 - 試験の科目：法規・基礎化学（3種類共通）、性質及び貯蔵その他取扱方法・識別及び取扱方法（種類ごと）。都道府県ごとの試験なので、問題数・配点・合格基準は県で違う。
 - 仕様：docs/SPEC.md　引き継ぎ：docs/HANDOVER.md
+
+## テスト（tools/）
+先にサーバーを起動する（例 `python3 -m http.server 8770`）。どの道具も、ポートは環境変数 PORT で変えられる（付けなければこの本の 8770）。だめなときは rc=1 で終わる。
+- まとめて：`bash tools/test_asobiba.sh 8770`（あそびばのテスト一式。test_miniopen・test_playopen・test_playdeep・test_minisize・test_storysize・test_bossnote）
+- 起動・全体：`python3 tools/smoke.py`（起動）／ `tools/regress.py`（記録・読み込み・戦いなど）／ `tools/regress3.py`（雑魚とボスに勝てるか）
+- 操作・音・絵：`tools/test_controls.py`（斜め歩き・話しかけ）／ `tools/test_pics.py`（絵の文字のはみ出し）／ `tools/test_pics_stage.py`（授業の「絵で見る」）
+- 模試：`python3 tools/examtest.py "" 1`（模試を最後まで答えて採点）
+- 通し：`python3 tools/uslice.py L1 L2 …`（町を順にボスまで。町を省くと全部）／ `python3 tools/monkey.py <種> <秒>`（ランダムに押し続ける）
