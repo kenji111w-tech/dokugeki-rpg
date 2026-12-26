@@ -60,6 +60,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-27 07:43 runtools を6本通しで走らせ直した（06:55〜07:42、check_refs・check_external を足したあと、運管1.0.169・衛生1.0.203・宅建1.0.183・乙4 1.0.248）。dokugeki は 20 本すべて rc=0。途中で作業場所のつなぎ直しがあったが、走らせていた検査はそのまま最後まで動いた。外への接続（キュッポ工房の帯の kenji111w-tech.github.io と accounts.google.com）はこれまでどおり断られたが、合否には効いていない。
 - 12-27 06:48 テストのたびに出る外への接続を調べた。6本のソース（index.html・js・css・sw.js・manifest）で外の URL は index.html の https://kenji111w-tech.github.io/kit/kyuppo-brand.js（キュッポ工房の帯、12-13 ユーザーの依頼で入れたもの）の1つだけだった（otsu4 の fire.js の github.com は注釈の中）。テストで出る kenji111w-tech.github.io への接続はこれ。accounts.google.com への接続は、ソースのどこにも Google の URL が無いので、キットの中身か、テストに使う Chrome そのものから来ていると考えられるが、どちらかは確かめていない（キットは作業場所から読めない）。この帯と『通信なし』の説明の食いちがいは判断待ち1（12-23『そのままに』）なので、変えていない。新しい道具 tools/check_external.py（外の URL を数え、表に無いものがあれば失敗。表にはこの帯だけを理由つきで入れた）を作り、runtools・README に足した。わざと Google フォントの URL を入れた写しでは rc=1 になることを確かめた。
 - 12-27 06:34 check_refs を runtools と README に足した（このリポジトリは食い違い0）。 6本とも check_refs が0になったので、runtools・README に足した。
 - 12-27 06:27 新しい道具 tools/check_refs.py（根拠の条の法令と e-Gov の出典欄の法令が同じかを見る）を入れた。このリポジトリは食い違い0（dokugeki は e-Gov を出典にする問題が無い）。
