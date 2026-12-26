@@ -53,6 +53,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 12:32 0.1.76：tools/test_bossnote.py を、MINIS の unlock を全部1つずつ試す形に広げた。dokugeki の G2-boss（最後のボス。エンディングが流れる）で、あそびばの知らせが出なかった（エンディングのときは miniNote を呼ばない形だった）。エンディングのあとにも miniNote を呼ぶようにした（unkan・takken・fp3・dokugeki の同じ行）。走らせ直して、この本の unlock 全部で知らせが出て、エラー0。
 - 12-26 12:22 tools/test_playdeep.py を手数200で走らせた（sec=116）：あそびばの5個すべて、中を遊んでから帰れた。先へ進めない所（idle-stuck）0、ページのエラー0。
 - 12-26 11:50 11:22 の直し（物語のボス後の miniNote）の後の見回り：monkey.py 1 40 rc=0、regress.py errors none（sec=181）、uslice.py L1（最初の町、ボスまで）rc=0・noq []・PAGEERR と Traceback 0（sec=85）。
 - 12-26 11:21 0.1.75：物語のボスを倒したあと、あそびばのミニゲームの知らせが一度も出ていなかった（stage() の物語のボスの所で、知らせの行より前に return していた。前からの不具合）。知らせを miniNote にまとめ、物語のボスのあとにも呼ぶようにした。tools/test_bossnote.py（新規。ボス戦は勝ったことにして stage(id) を呼び、出た文を集める）で、MINIS の unlock のボスを1つ倒し、新しい文（試作のあいだは「あそびばのミニゲーム「…」で、ここで学んだことを試せる。」）が出て、エラー0を確かめた。
