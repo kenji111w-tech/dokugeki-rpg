@@ -46,6 +46,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 09:37 あそびばを全部あけた後の見回り：monkey.py 1 40 は6本とも rc=0（各約43秒）、regress.py は6本とも errors none（otsu4 271秒・eisei 23秒・unkan 176秒・takken 165秒・fp3 199秒・dokugeki 176秒）。
 - 12-26 09:09 0.1.72：ユーザーの依頼（12-26 08:59「今はプロトタイプという事で、あそびばで全て遊べるようにしたい」）で、あそびばのミニゲームを最初から全部遊べるようにした（js/game.js の miniOpen に const ALL = true。ボスで開く形にもどすときは false にする）。まものあても、倒した魔物が4種類より少ないときは全部の魔物から出す。確かめたこと：6本とも新しい状態であそびばを開き、全部の名前が「？？？」でなく出る・まものあてが1問目まで進む・ページのエラー0（/tmp/allopen.py・/tmp/mgtest.py）。乙4は消火の実験室が開くことも確かめた。
 - 12-26 08:19 uslice.py を全部の町で通した（PORT=8770、718秒、rc=0、noq []）。ログのエラーは外部への接続失敗（net::ERR_TUNNEL_CONNECTION_FAILED）だけで、PAGEERR・Traceback は0件。
 - 12-26 07:04 uslice.py を最初の町と最後の町で1つずつ走らせた（町の順は tools/tk_content.py の ORDER）：L1（77秒）・G2（100秒）。どちらも rc=0、最後の行は noq []（問題の出ない所なし）、PAGEERR・Traceback は0。前の「全部の町で300秒打ち切り」は、町の名前を取り出すところ（/tmp/rt3.sh）のまちがいで、uslice.py のせいではなかった
