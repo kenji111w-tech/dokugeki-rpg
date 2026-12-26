@@ -60,6 +60,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-27 06:34 check_refs を runtools と README に足した（このリポジトリは食い違い0）。 6本とも check_refs が0になったので、runtools・README に足した。
 - 12-27 06:27 新しい道具 tools/check_refs.py（根拠の条の法令と e-Gov の出典欄の法令が同じかを見る）を入れた。このリポジトリは食い違い0（dokugeki は e-Gov を出典にする問題が無い）。
 - 12-27 06:05 check_sources の認めた所の表で niwell のドメインを www.niwell.co.jp と書き違えていた（正しくは www.niwell.or.jp）。衛生で niwell の URL を出典欄に入れて見つかった。6本の道具を直した（このリポジトリの結果は変わらず rc=0）。
 - 12-27 05:07 今夜足した check_links・check_qshape・check_sources を含め runtools を6本通しで走らせた（04:20〜05:06）。dokugeki は 18 本すべて rc=0。走らせている間、テストのページから kenji111w-tech.github.io と accounts.google.com への接続がこの作業場のネット設定で断られた（smoke の ERR_TUNNEL_CONNECTION_FAILED もこれ）。テストの合否には効いていない。FACTS.md に字としてそのまま無い出典 URL を、出典名・略称で FACTS の行に当てた：出典 URL は9個すべて FACTS に字として有る。 どの問題のデータも変えていない。見ていない所：出典ページの中身を開いて問題と照らすこと。
