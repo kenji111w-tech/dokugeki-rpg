@@ -46,6 +46,7 @@
 - 通しテスト（21:1x）：uslice L1〜G2 の全12町をボスまで、問題切れ・エラーなし（tools/uslice.py の仲間名を mizuki に直した）。examtest 一般・農業用品目・特定品目 各50／50。
 - check_town の「mock が8問より少ない」8町は作りどおり（このまま）。判断待ち1〜4は聞かない。
 
+- 12-26 09:44 tools/test_miniopen.py（新規）：あそびばの MINIS を1つずつ開いて「やめる」で閉じる自動テスト。4個すべて、結果 null・画面が残らない・ページのエラー0。使い方 python3 tools/test_miniopen.py <PORT>。MINIS に入っていない遊び（まものあてなど）はこのテストの外。
 - 12-26 09:37 あそびばを全部あけた後の見回り：monkey.py 1 40 は6本とも rc=0（各約43秒）、regress.py は6本とも errors none（otsu4 271秒・eisei 23秒・unkan 176秒・takken 165秒・fp3 199秒・dokugeki 176秒）。
 - 12-26 09:09 0.1.72：ユーザーの依頼（12-26 08:59「今はプロトタイプという事で、あそびばで全て遊べるようにしたい」）で、あそびばのミニゲームを最初から全部遊べるようにした（js/game.js の miniOpen に const ALL = true。ボスで開く形にもどすときは false にする）。まものあても、倒した魔物が4種類より少ないときは全部の魔物から出す。確かめたこと：6本とも新しい状態であそびばを開き、全部の名前が「？？？」でなく出る・まものあてが1問目まで進む・ページのエラー0（/tmp/allopen.py・/tmp/mgtest.py）。乙4は消火の実験室が開くことも確かめた。
 - 12-26 08:19 uslice.py を全部の町で通した（PORT=8770、718秒、rc=0、noq []）。ログのエラーは外部への接続失敗（net::ERR_TUNNEL_CONNECTION_FAILED）だけで、PAGEERR・Traceback は0件。
